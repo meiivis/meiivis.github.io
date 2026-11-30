@@ -214,3 +214,16 @@ header nav{font-size:14px;gap:24px}header nav a{padding:12px 0;position:relative
 .unwritten-chapter>p:last-child{font:16px/1.7 Georgia;margin:24px 0 0}
 .secret-ending{font:italic 18px/1.6 Georgia;color:var(--purple);margin:36px 0 0}
 @media(max-width:480px){.secret-opening{padding-left:0;padding-right:0}.secret-quote{padding:0;margin-top:36px}.secret-pairings{flex-direction:column;align-items:stretch}.secret-glyph{font-size:96px}.unwritten-chapter{margin-top:36px}}
+
+/* Hello: ink swatches, a typeset proof, and an edition left on the homepage. */
+.hello-studio{transform:none;width:min(94vw,640px);max-height:90dvh;overflow:auto;background:#faf5ee;padding:34px;border:1px solid #39284733;box-shadow:8px 8px 0 #7952ab;}
+.hello-studio h2{font:42px/1.04 Georgia;margin:22px 0 16px;letter-spacing:-1.5px}.hello-studio h2 em{color:var(--purple)}.hello-intro{font:14px/1.6 Arial;}
+.hello-inks{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:24px 0;}
+.hello-ink{background:var(--swatch);border:1px solid transparent;padding:14px 4px;cursor:pointer;min-height:85px;transition:translate .2s;}
+.hello-ink span{display:block;font:19px Georgia}.hello-ink small{display:block;font:9px Arial;margin-top:10px;letter-spacing:.7px;}
+.hello-ink[aria-pressed=true]{border-color:var(--ink);box-shadow:0 3px 0 var(--ink);translate:0 -3px;}
+.hello-proof{padding:28px 18px;text-align:center;border:1px dashed #39284755;background:#e8def3;color:#70518e;transition:background .3s;}
+.hello-proof strong{display:block;font:clamp(30px,6vw,54px)/1.3 Georgia;margin:14px 0;overflow-wrap:anywhere}.hello-proof p{font:italic 14px/1.6 Georgia;margin:0;}
+.hello-actions{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-top:24px;}.hello-actions button{cursor:pointer;font:12px Arial;padding:12px;border:0;}
+.hello-print{background:var(--ink);color:#fff}.hello-reset{background:transparent;text-decoration:underline;}.hello-stamp{background:transparent;border:0;border-bottom:1px solid currentColor;font:italic 14px Georgia;cursor:pointer;padding:0 0 5px;}.board{transition:background-color .5s;}
+@media(max-width:480px){.hello-studio{padding:23px}.hello-studio h2{font-size:33px}.hello-inks{grid-template-columns:repeat(2,1fr)}.hello-actions{gap:8px}.hello-actions button{font-size:11px}}

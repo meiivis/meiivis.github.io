@@ -139,3 +139,26 @@ window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimati
 document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefault();document.querySelector('main').focus();});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',route);route();const dialog=document.querySelector('dialog');document.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+
+/* H is a little printing press: a greeting leaves its colour on the alphabet. */
+const greetings=[
+ {lang:'en',word:'Hello!',note:'A little curiosity goes a long way.',name:'Lilac ink',paper:'#e8def3',ink:'#70518e'},
+ {lang:'zh',word:'你好',note:'Nice to meet you. 很高兴认识你。',name:'Rose ink',paper:'#f5dce8',ink:'#a04770'},
+ {lang:'fr',word:'Bonjour !',note:'A small hello, a new perspective.',name:'Sage ink',paper:'#e0e9d4',ink:'#477052'},
+ {lang:'ja',word:'こんにちは',note:'An ordinary day. A lovely beginning.',name:'Butter ink',paper:'#f3e8b9',ink:'#80612e'}
+];
+dialog.classList.add('hello-studio');
+dialog.innerHTML='<button class="close" aria-label="Close greeting">×</button><p class="tiny">H / THE HELLO PRESS</p><h2 id="hello-title">A hello changes<br><em>the atmosphere.</em></h2><p class="hello-intro">Choose a greeting. Leave a little colour behind.</p><div class="hello-inks"></div><div class="hello-proof" aria-live="polite"><span class="tiny">YOUR FIRST IMPRESSION</span><strong>Hello!</strong><p>A little curiosity goes a long way.</p></div><div class="hello-actions"><button class="hello-print">Print on my alphabet ↗</button><button class="hello-reset">Original edition</button></div>';
+let chosenGreeting=0;
+const inkList=dialog.querySelector('.hello-inks');
+greetings.forEach((g,i)=>{
+ const b=document.createElement('button');b.type='button';b.lang=g.lang;b.className='hello-ink';b.style.setProperty('--swatch',g.paper);b.innerHTML='<span>'+g.word+'</span><small>'+g.name+'</small>';b.setAttribute('aria-pressed',String(i===0));
+ b.onclick=()=>{chosenGreeting=i;inkList.querySelectorAll('button').forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));const proof=dialog.querySelector('.hello-proof');proof.style.background=g.paper;proof.style.color=g.ink;proof.querySelector('strong').textContent=g.word;proof.querySelector('strong').lang=g.lang;proof.querySelector('p').textContent=g.note;};inkList.append(b);
+});
+const helloStamp=document.createElement('button');helloStamp.className='hello-stamp';helloStamp.hidden=true;helloStamp.setAttribute('aria-label','Change your greeting edition');helloStamp.onclick=()=>dialog.showModal();document.querySelector('.board-footer').prepend(helloStamp);
+dialog.querySelector('.close').onclick=()=>dialog.close();
+dialog.querySelector('.hello-print').onclick=()=>{
+ const g=greetings[chosenGreeting],board=document.querySelector('.board');board.style.backgroundColor=g.paper;helloStamp.textContent=g.word+' · your edition ↗';helloStamp.lang=g.lang;helloStamp.style.color=g.ink;helloStamp.hidden=false;dialog.close();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){board.querySelectorAll('.tile').forEach((tile,i)=>{tile.animate([{opacity:.35,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:480,delay:i*22,easing:'cubic-bezier(.2,.7,.2,1)'});});}
+};
+dialog.querySelector('.hello-reset').onclick=()=>{document.querySelector('.board').style.removeProperty('background-color');helloStamp.hidden=true;dialog.close();};
