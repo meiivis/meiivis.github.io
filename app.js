@@ -140,25 +140,37 @@ document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefau
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',route);route();const dialog=document.querySelector('dialog');document.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 
-/* H is a little printing press: a greeting leaves its colour on the alphabet. */
-const greetings=[
- {lang:'en',word:'Hello!',note:'A little curiosity goes a long way.',name:'Lilac ink',paper:'#e8def3',ink:'#70518e'},
- {lang:'zh',word:'你好',note:'Nice to meet you. 很高兴认识你。',name:'Rose ink',paper:'#f5dce8',ink:'#a04770'},
- {lang:'fr',word:'Bonjour !',note:'A small hello, a new perspective.',name:'Sage ink',paper:'#e0e9d4',ink:'#477052'},
- {lang:'ja',word:'こんにちは',note:'An ordinary day. A lovely beginning.',name:'Butter ink',paper:'#f3e8b9',ink:'#80612e'}
-];
-dialog.classList.add('hello-studio');
-dialog.innerHTML='<button class="close" aria-label="Close greeting">×</button><p class="tiny">H / THE HELLO PRESS</p><h2 id="hello-title">A hello changes<br><em>the atmosphere.</em></h2><p class="hello-intro">Choose a greeting. Leave a little colour behind.</p><div class="hello-inks"></div><div class="hello-proof" aria-live="polite"><span class="tiny">YOUR FIRST IMPRESSION</span><strong>Hello!</strong><p>A little curiosity goes a long way.</p></div><div class="hello-actions"><button class="hello-print">Print on my alphabet ↗</button><button class="hello-reset">Original edition</button></div>';
-let chosenGreeting=0;
-const inkList=dialog.querySelector('.hello-inks');
-greetings.forEach((g,i)=>{
- const b=document.createElement('button');b.type='button';b.lang=g.lang;b.className='hello-ink';b.style.setProperty('--swatch',g.paper);b.innerHTML='<span>'+g.word+'</span><small>'+g.name+'</small>';b.setAttribute('aria-pressed',String(i===0));
- b.onclick=()=>{chosenGreeting=i;inkList.querySelectorAll('button').forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));const proof=dialog.querySelector('.hello-proof');proof.style.background=g.paper;proof.style.color=g.ink;proof.querySelector('strong').textContent=g.word;proof.querySelector('strong').lang=g.lang;proof.querySelector('p').textContent=g.note;};inkList.append(b);
-});
-const helloStamp=document.createElement('button');helloStamp.className='hello-stamp';helloStamp.hidden=true;helloStamp.setAttribute('aria-label','Change your greeting edition');helloStamp.onclick=()=>dialog.showModal();document.querySelector('.board-footer').prepend(helloStamp);
-dialog.querySelector('.close').onclick=()=>dialog.close();
-dialog.querySelector('.hello-print').onclick=()=>{
- const g=greetings[chosenGreeting],board=document.querySelector('.board');board.style.backgroundColor=g.paper;helloStamp.textContent=g.word+' · your edition ↗';helloStamp.lang=g.lang;helloStamp.style.color=g.ink;helloStamp.hidden=false;dialog.close();
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){board.querySelectorAll('.tile').forEach((tile,i)=>{tile.animate([{opacity:.35,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:480,delay:i*22,easing:'cubic-bezier(.2,.7,.2,1)'});});}
+
+/* A fold-out greeting, typeset from magazine scraps. */
+const helloTrigger=board.querySelector('[data-l="H"]');
+const helloSpread=document.createElement('section');
+helloSpread.id='hello-spread';helloSpread.className='hello-spread';helloSpread.hidden=true;
+helloSpread.setAttribute('aria-label','A little hello from Mavis');
+helloSpread.innerHTML='<div class="hello-margin"><span>H / PERSONAL CORRESPONDENCE</span><button class="hello-fold">Fold away ↗</button></div><p class="hello-handwriting">a little hello from me to you</p><div class="hello-cutouts" aria-live="polite"></div><div class="hello-bottom"><span class="hello-note">Different words. The same warm welcome.</span><div class="hello-languages" aria-label="Choose a greeting"></div><span class="hello-edition">VOL. 01 / SAY HELLO</span></div>';
+board.after(helloSpread);
+const helloWords=[['en','Hello','HELLO'],['zh','你好','你好'],['fr','Bonjour','BONJOUR'],['ja','こんにちは','こんにちは']];
+let helloIndex=0;
+function setHello(index){
+ helloIndex=index;const [lang,label,word]=helloWords[index];const line=helloSpread.querySelector('.hello-cutouts');line.replaceChildren();line.lang=lang;line.setAttribute('aria-label',label);
+ [...word].forEach((char,i)=>{const scrap=document.createElement('span');scrap.className='hello-scrap';scrap.textContent=char;scrap.setAttribute('aria-hidden','true');scrap.style.setProperty('--turn',[-8,6,-4,9,-5,3,-7][i]+'deg');scrap.style.setProperty('--delay',i*65+'ms');line.append(scrap);});
+ helloSpread.querySelectorAll('[data-greeting]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+helloWords.forEach(([lang,label],i)=>{const b=document.createElement('button');b.textContent=label;b.lang=lang;b.dataset.greeting=i;b.onclick=()=>setHello(i);helloSpread.querySelector('.hello-languages').append(b);});
+function foldHello(){
+ helloSpread.hidden=true;board.classList.remove('hello-open');helloTrigger.setAttribute('aria-expanded','false');helloTrigger.focus({preventScroll:true});
+}
+helloTrigger.setAttribute('aria-controls','hello-spread');helloTrigger.setAttribute('aria-expanded','false');
+helloTrigger.onclick=()=>{
+ if(!helloSpread.hidden){foldHello();return;}
+ helloSpread.hidden=false;board.classList.add('hello-open');helloTrigger.setAttribute('aria-expanded','true');setHello(helloIndex);
+ helloSpread.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'center'});
+ helloSpread.querySelector('.hello-fold').focus({preventScroll:true});
 };
-dialog.querySelector('.hello-reset').onclick=()=>{document.querySelector('.board').style.removeProperty('background-color');helloStamp.hidden=true;dialog.close();};
+helloSpread.querySelector('.hello-fold').onclick=foldHello;
+helloSpread.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();foldHello();}});
+helloSpread.addEventListener('pointermove',e=>{
+ if(!hoverLetters.matches||reducedMotion.matches)return;
+ const r=helloSpread.getBoundingClientRect();helloSpread.style.setProperty('--drift',((e.clientX-r.left)/r.width-.5)*8+'px');
+});
+helloSpread.addEventListener('pointerleave',()=>helloSpread.style.setProperty('--drift','0px'));
+window.addEventListener('hashchange',()=>{helloSpread.hidden=true;board.classList.remove('hello-open');helloTrigger.setAttribute('aria-expanded','false');});
