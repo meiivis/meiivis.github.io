@@ -26,23 +26,64 @@ dialog::backdrop{background:#19171be8}
 .viewer-caption{font-size:14px;text-align:center;margin:8px 0 0}
 body:has(dialog[open]){overscroll-behavior:none}
 @media(max-width:650px){header{padding:20px 0}.hero{padding:14px 0 32px}.frames{gap:6px}.triptych{margin-bottom:36px}h2{font-size:22px;margin-bottom:12px}}
-</style></head><body><header><a href="./#photography">Back to Photography</a></header><main><div class="hero"><h1>Slices of Life</h1><p class="statement">Everyday moments, told in three photographs.</p></div><section class="triptych" aria-labelledby="chapter-1"><h2 id="chapter-1">Rain</h2><div class="frames"><button class="frame" type="button" aria-label="Enlarge photograph 1.1: Rain ripples among fallen yellow leaves and tree roots"><img src="assets/slices-of-life/rain-1.jpg" width="1600" height="1200" alt="Rain ripples among fallen yellow leaves and tree roots" decoding="async" ></button>
-<button class="frame" type="button" aria-label="Enlarge photograph 1.2: The wet tree trunk and surrounding pavement"><img src="assets/slices-of-life/rain-2.jpg" width="1600" height="1200" alt="The wet tree trunk and surrounding pavement" decoding="async" ></button>
-<button class="frame" type="button" aria-label="Enlarge photograph 1.3: Ripples spreading across the leaf-covered pavement"><img src="assets/slices-of-life/rain-3.jpg" width="1600" height="1200" alt="Ripples spreading across the leaf-covered pavement" decoding="async" ></button>
-</div></section>
-<section class="triptych" aria-labelledby="chapter-2"><h2 id="chapter-2">Sharing</h2><div class="frames"><button class="frame" type="button" aria-label="Enlarge photograph 2.1: Opening the cake box with friends"><img src="assets/slices-of-life/sharing-2.jpg" width="1600" height="1066" alt="Opening the cake box with friends" decoding="async" loading=lazy></button>
-<button class="frame" type="button" aria-label="Enlarge photograph 2.2: A hand placing a candle in a layered cake"><img src="assets/slices-of-life/sharing-1.jpg" width="1600" height="1066" alt="A hand placing a candle in a layered cake" decoding="async" loading=lazy></button>
-<button class="frame" type="button" aria-label="Enlarge photograph 2.3: Friends eating slices of cake around the table"><img src="assets/slices-of-life/sharing-3.jpg" width="1600" height="1066" alt="Friends eating slices of cake around the table" decoding="async" loading=lazy></button>
-</div></section>
-<section class="triptych" aria-labelledby="chapter-3"><h2 id="chapter-3">Outside</h2><div class="frames"><button class="frame" type="button" aria-label="Enlarge photograph 3.1: A person standing on the grassy coastal slope"><img src="assets/slices-of-life/outside-1.jpg" width="1600" height="1067" alt="A person standing on the grassy coastal slope" decoding="async" loading=lazy></button>
-<button class="frame" type="button" aria-label="Enlarge photograph 3.2: A person with outstretched arms reflected in a pool of water"><img src="assets/slices-of-life/outside-2.jpg" width="1600" height="1067" alt="A person with outstretched arms reflected in a pool of water" decoding="async" loading=lazy></button>
-<button class="frame" type="button" aria-label="Enlarge photograph 3.3: A small figure among coastal rocks beside the ocean"><img src="assets/slices-of-life/outside-3.jpg" width="1600" height="1067" alt="A small figure among coastal rocks beside the ocean" decoding="async" loading=lazy></button>
-</div></section>
-<section class="triptych" aria-labelledby="chapter-4"><h2 id="chapter-4">Candlelight</h2><div class="frames"><button class="frame" type="button" aria-label="Enlarge photograph 4.1: Close-up of colorful lit birthday candles"><img src="assets/slices-of-life/candlelight-1.jpg" width="1600" height="1066" alt="Close-up of colorful lit birthday candles" decoding="async" loading=lazy></button>
-<button class="frame" type="button" aria-label="Enlarge photograph 4.2: Hands lighting candles on a chocolate cake"><img src="assets/slices-of-life/candlelight-2.jpg" width="1600" height="1066" alt="Hands lighting candles on a chocolate cake" decoding="async" loading=lazy></button>
-<button class="frame" type="button" aria-label="Enlarge photograph 4.3: Friends gathered around the glowing birthday cake"><img src="assets/slices-of-life/candlelight-3.jpg" width="1600" height="1066" alt="Friends gathered around the glowing birthday cake" decoding="async" loading=lazy></button>
-</div></section>
-</main><footer>Mavis Meixuan Liu · Digital Photography · Fall 2026</footer><dialog class="viewer" aria-label="Photograph viewer"><div class="viewer-top"><button id="close" aria-label="Close image viewer">×</button>
-</div><img id="large" alt=""><p class="viewer-caption" id="caption"></p><div class="controls"><button id="prev">Previous</button>
-<span id="count" aria-live="polite"></span><button id="next">Next</button>
-</div></dialog><script>const frames=[...document.querySelectorAll('.frame')],viewer=document.querySelector('.viewer'),large=document.querySelector('#large'),caption=document.querySelector('#caption'),count=document.querySelector('#count');let current=0,trigger=null;function show(i){current=(i+frames.length)%frames.length;const source=frames[current].querySelector('img');large.src=source.src;large.alt=source.alt;caption.textContent=source.alt;count.textContent=`${current+1} / ${frames.length}`;}frames.forEach((frame,i)=>frame.addEventListener('click',()=>{trigger=frame;show(i);viewer.showModal();document.body.style.overflow="hidden";}));document.querySelector('#close').onclick=()=>viewer.close();document.querySelector('#prev').onclick=()=>show(current-1);document.querySelector('#next').onclick=()=>show(current+1);viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}if(e.key==='ArrowRight'){e.preventDefault();show(current+1)}});viewer.addEventListener('close',()=>{document.body.style.overflow='';trigger?.focus({preventScroll:true});});viewer.addEventListener('click',e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close()}});</script></body></html>
+
+.hint{font-size:14px;color:#756e79;margin-top:18px}
+.collection-open{width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer;transition:opacity .2s,transform .2s}
+.collection-open img{display:block;width:100%;height:auto}
+.collection-open:hover{transform:translateY(-3px);opacity:.92}
+.focus-view{width:96vw;max-width:1800px;background:transparent;color:#fff;padding:24px;border:0}
+.focus-view::backdrop{background:rgba(18,17,20,.92);backdrop-filter:blur(7px)}
+.focus-view[open]{animation:reveal .25s ease-out}
+.focus-top{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+.focus-top h2{margin:0;flex:1;font-size:28px}
+.focus-top button,.focus-view .controls button{color:inherit;background:transparent;border:1px solid #ffffff55;padding:8px 14px;min-height:44px;cursor:pointer}
+.focus-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:center;min-height:35vh}
+.focus-photo{border:0;padding:0;background:none;cursor:zoom-in}
+.focus-photos img{display:block;width:100%;height:auto;max-height:65dvh;object-fit:contain}
+.focus-photos.single{display:flex;justify-content:center}
+.focus-photos.single img{width:auto;max-width:100%;max-height:72dvh}
+.print-button{font-size:14px;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;margin-left:18px}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.focus-view[open]{animation:none}.collection-open{transition:none}.collection-open:hover{transform:none}}
+@media(max-width:650px){.focus-view{padding:12px}.focus-top{gap:10px;margin-bottom:16px}.focus-top h2{font-size:22px}.focus-photos{grid-template-columns:1fr;gap:14px;min-height:0}.focus-photos img{max-height:45dvh}.focus-photos.single img{max-height:65dvh}.focus-view .controls{gap:10px}.focus-top button,.focus-view .controls button{font-size:14px;padding:8px}.print-button{display:block;margin:12px 0 0;padding:0}}
+@media print{
+ @page{size:landscape;margin:15mm}
+ body{background:#fff;color:#000}header,.hero,footer,dialog{display:none!important}
+ main{width:100%;max-width:none}.triptych{break-inside:avoid;break-after:page;margin:0;padding-top:12mm}.triptych:last-child{break-after:auto}
+ .triptych h2{font-size:20pt;margin-bottom:10mm}.frames{grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm}.collection-open{transform:none!important;opacity:1!important}
+}
+</style></head><body><header><a href="./#photography">Back to Photography</a></header><main><div class="hero"><h1>Slices of Life</h1><p class="statement">Through four sets of three photographs, I explore everyday moments with friends and the world around me. Changes in distance and time turn small details into stories of connection.</p><p class="hint">Select a series to take a closer look.</p></div><section class="triptych" aria-labelledby="chapter-1"><h2 id="chapter-1">Rain</h2><button class="collection-open frames" aria-label="View Rain series"><img src="assets/slices-of-life/rain-1.jpg" width="1600" height="1200" alt="Rain ripples among fallen yellow leaves and tree roots" decoding="async" ><img src="assets/slices-of-life/rain-2.jpg" width="1600" height="1200" alt="The wet tree trunk and surrounding pavement" decoding="async" ><img src="assets/slices-of-life/rain-3.jpg" width="1600" height="1200" alt="Ripples spreading across the leaf-covered pavement" decoding="async" ></button></section>
+<section class="triptych" aria-labelledby="chapter-2"><h2 id="chapter-2">Sharing</h2><button class="collection-open frames" aria-label="View Sharing series"><img src="assets/slices-of-life/sharing-2.jpg" width="1600" height="1066" alt="Opening the cake box with friends" decoding="async" loading=lazy><img src="assets/slices-of-life/sharing-1.jpg" width="1600" height="1066" alt="A hand placing a candle in a layered cake" decoding="async" loading=lazy><img src="assets/slices-of-life/sharing-3.jpg" width="1600" height="1066" alt="Friends eating slices of cake around the table" decoding="async" loading=lazy></button></section>
+<section class="triptych" aria-labelledby="chapter-3"><h2 id="chapter-3">Outside</h2><button class="collection-open frames" aria-label="View Outside series"><img src="assets/slices-of-life/outside-1.jpg" width="1600" height="1067" alt="A person standing on the grassy coastal slope" decoding="async" loading=lazy><img src="assets/slices-of-life/outside-2.jpg" width="1600" height="1067" alt="A person with outstretched arms reflected in a pool of water" decoding="async" loading=lazy><img src="assets/slices-of-life/outside-3.jpg" width="1600" height="1067" alt="A small figure among coastal rocks beside the ocean" decoding="async" loading=lazy></button></section>
+<section class="triptych" aria-labelledby="chapter-4"><h2 id="chapter-4">Candlelight</h2><button class="collection-open frames" aria-label="View Candlelight series"><img src="assets/slices-of-life/candlelight-1.jpg" width="1600" height="1066" alt="Close-up of colorful lit birthday candles" decoding="async" loading=lazy><img src="assets/slices-of-life/candlelight-2.jpg" width="1600" height="1066" alt="Hands lighting candles on a chocolate cake" decoding="async" loading=lazy><img src="assets/slices-of-life/candlelight-3.jpg" width="1600" height="1066" alt="Friends gathered around the glowing birthday cake" decoding="async" loading=lazy></button></section>
+</main><footer>Mavis Meixuan Liu · Digital Photography · Fall 2026 <button class="print-button" type="button">Print series</button></footer><dialog class="focus-view" aria-labelledby="focus-title">
+<div class="focus-top"><button id="back-series" hidden>Back to series</button><h2 id="focus-title"></h2><button id="close" aria-label="Close focused view">Close</button></div>
+<div id="focus-photos" class="focus-photos"></div>
+<div class="controls"><button id="prev">Previous series</button><span id="count" aria-live="polite"></span><button id="next">Next series</button></div>
+</dialog>
+<script>
+const series=[...document.querySelectorAll('.triptych')].map(section=>({title:section.querySelector('h2').textContent,button:section.querySelector('.collection-open'),photos:[...section.querySelectorAll('img')]}));
+const viewer=document.querySelector('dialog'),photos=document.querySelector('#focus-photos'),back=document.querySelector('#back-series');
+let group=0,single=null,trigger=null;
+function render(){
+ document.querySelector('#focus-title').textContent=series[group].title;
+ back.hidden=single===null;
+ photos.classList.toggle('single',single!==null);
+ photos.replaceChildren();
+ const selected=single===null?series[group].photos:[series[group].photos[single]];
+ selected.forEach((source,i)=>{const img=source.cloneNode();img.loading='eager';if(single===null){const button=document.createElement('button');button.className='focus-photo';button.setAttribute('aria-label','Enlarge '+source.alt);button.append(img);button.onclick=()=>{single=i;render();back.focus();};photos.append(button);}else photos.append(img);});
+ document.querySelector('#count').textContent=single===null?`${group+1} / ${series.length}`:`${single+1} / 3`;
+ document.querySelector('#prev').textContent=single===null?'Previous series':'Previous photo';
+ document.querySelector('#next').textContent=single===null?'Next series':'Next photo';
+}
+function step(delta){if(single===null)group=(group+delta+series.length)%series.length;else single=(single+delta+3)%3;render();}
+series.forEach((item,i)=>item.button.onclick=()=>{group=i;single=null;trigger=item.button;render();viewer.showModal();document.body.style.overflow='hidden';});
+back.onclick=()=>{const index=single;single=null;render();photos.children[index].focus();};
+document.querySelector('#close').onclick=()=>viewer.close();
+document.querySelector('#prev').onclick=()=>step(-1);document.querySelector('#next').onclick=()=>step(1);
+viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
+viewer.addEventListener('cancel',e=>{if(single!==null){e.preventDefault();back.click();}});
+viewer.addEventListener('close',()=>{document.body.style.overflow='';trigger?.focus({preventScroll:true});});
+viewer.addEventListener('click',e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();}});
+document.querySelector('.print-button').onclick=()=>window.print();
+</script></body></html>
