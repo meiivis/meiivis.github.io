@@ -13,17 +13,20 @@ pages.photography=`<div class="section-top letter-heading photo-index-top"><span
 
 /* 2. The orchard reads as a timeline: a rail counts the frames and photographs arrive as you reach them. */
 const backLink=document.querySelector('.back');
-let frames=[];
+let frames=[],pathResize=null;
 const seen=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('unseen');seen.unobserve(entry.target);}}),{rootMargin:'0px 0px -8% 0px'});
 function updateRail(){
  if(!frames.length)return;
  let now=0;frames.forEach((frame,i)=>{if(frame.getBoundingClientRect().top<innerHeight*.6)now=i;});
  const rail=document.querySelector('.time-rail');
  if(!rail)return;
+ const journey=document.querySelector('.orchard-journey');
+ if(journey){const r=journey.getBoundingClientRect();journey.style.setProperty('--walk-progress',Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)));}
  rail.firstChild.textContent=String(now+1).padStart(2,'0');rail.style.setProperty('--done',(now+1)/frames.length);
 }
 function afterRoute(){
- seen.disconnect();
+ seen.disconnect();pathResize?.disconnect();
+ document.documentElement.classList.toggle('orchard-stroll',location.hash==='#orchard');
  const inOrchard=location.hash==='#orchard';
  backLink.href=inOrchard?'#photography':'#';
  backLink.textContent=inOrchard?'Back to Photography':'Back to the alphabet';
@@ -32,6 +35,23 @@ function afterRoute(){
  document.querySelector('header nav a[href="#photography"]').setAttribute('aria-current','page');
  const content=document.querySelector('#content');
  frames=[...content.querySelectorAll('.journey-photo')];
+ const journey=content.querySelector('.orchard-journey');
+ const ns='http://www.w3.org/2000/svg',trail=document.createElementNS(ns,'svg');
+ trail.classList.add('orchard-trail');trail.setAttribute('aria-hidden','true');
+ trail.innerHTML='<path class="trail-base"/><path class="trail-progress" pathLength="1"/>';
+ journey.prepend(trail);
+ const layoutTrail=()=>{
+  const w=journey.clientWidth,h=journey.clientHeight;
+  trail.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const mobile=innerWidth<=750;
+  const points=frames.map(frame=>{let y=0;for(let el=frame;el&&el!==journey;el=el.offsetParent)y+=el.offsetTop;return [mobile?12:frame.offsetLeft+frame.offsetWidth/2,y+frame.offsetHeight/2];});
+  let d=`M ${mobile?12:w/2} 0`,prev=[mobile?12:w/2,0];
+  for(const pt of [...points,[mobile?12:w/2,h]]){const mid=(prev[1]+pt[1])/2;d+=` C ${prev[0]} ${mid}, ${pt[0]} ${mid}, ${pt[0]} ${pt[1]}`;prev=pt;}
+  trail.querySelectorAll('path').forEach(path=>path.setAttribute('d',d));updateRail();
+ };
+ pathResize=new ResizeObserver(layoutTrail);pathResize.observe(journey);layoutTrail();
+ content.querySelector('.photo-preface').textContent='A slow walk through the orchard, in twenty photographs. Follow the path from our arrival to the last light of the afternoon.';
+
  content.insertAdjacentHTML('beforeend','<div class="time-rail" aria-hidden="true"><span class="time-now">01</span><i></i><span>'+frames.length+'</span></div>');
  if(!reducedMotion.matches)frames.forEach(frame=>{frame.classList.add('unseen');seen.observe(frame);});
  updateRail();

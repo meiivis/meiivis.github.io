@@ -47,3 +47,37 @@
 .project-cover{width:100%;min-width:0}
 .project-cover img{width:0;flex:1 1 0}
 @media(max-width:750px){.project-choice{grid-template-columns:minmax(0,1fr)}}
+
+/* Orchard field journal: a winding path connects the original sequence. */
+.orchard-stroll body{background:#f8f3e8}
+.orchard-stroll .section-index{background:#f8f3e8}
+.orchard-stroll .photo-opening{padding-bottom:42px}
+.orchard-stroll .photo-opening .section-letter{color:#6f7954;text-shadow:5px 4px #e8d6b6}
+.orchard-stroll .photo-opening .section-letter::after{background:#eee2c9}
+.orchard-stroll .orchard-journey{position:relative;isolation:isolate}
+.orchard-trail{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+.orchard-trail path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+.trail-base{stroke:#cfc6ac;stroke-dasharray:3 10}
+.trail-progress{stroke:#7b895e;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--walk-progress,0))}
+.orchard-stroll .journey-chapter{border:0;padding-bottom:90px}
+.orchard-stroll .chapter-heading{position:relative;background:#f8f3e8;border-top:1px solid #b6b799;padding:26px 0 32px;margin-bottom:38px}
+.orchard-stroll .chapter-heading h2{font-size:clamp(32px,4vw,48px)}
+.orchard-stroll .chapter-heading>p{font:17px/1.7 Georgia}
+.orchard-stroll .journey-images{display:flex;flex-direction:column;gap:72px;position:relative}
+.orchard-stroll .journey-photo{position:relative;width:48%;padding:12px 12px 14px;background:#fffdf7;box-shadow:0 5px 22px #54483112;align-self:flex-start;}
+.orchard-stroll .journey-photo:nth-child(even){align-self:flex-end}
+.orchard-stroll .journey-photo.full-spread{width:76%;align-self:center;margin:18px 0}
+.orchard-stroll .journey-photo.portrait-spread{width:44%}
+.orchard-stroll .photo-caption>span:not(.frame-number):not(.photo-expand){font:15px/1.5 Georgia}
+.orchard-stroll .journey-end{border-top:1px solid #b6b799;padding:40px 0}
+@media(max-width:750px){
+ .orchard-stroll .journey-images{padding-left:30px;gap:42px}
+ .orchard-stroll .journey-photo,.orchard-stroll .journey-photo.full-spread,.orchard-stroll .journey-photo.portrait-spread{width:100%;margin:0;padding:8px 8px 12px}
+ .orchard-stroll .journey-chapter{padding-bottom:45px}
+ .orchard-stroll .chapter-heading{margin-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){.trail-progress{stroke-dashoffset:0}}
+@media print{
+ .orchard-trail{display:none}.orchard-stroll .journey-photo{box-shadow:none;break-inside:avoid;opacity:1;translate:none}
+ .orchard-stroll .journey-images{gap:24px}.orchard-stroll body{background:white}
+}
