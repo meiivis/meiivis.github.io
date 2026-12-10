@@ -8,7 +8,7 @@ const slice=name=>`<img src="assets/slices-of-life/${name}.jpg" alt="" decoding=
 pages.photography=`<div class="section-top letter-heading photo-index-top"><span class="section-letter" aria-hidden="true">P</span><p class="tiny">P / PHOTOGRAPHY</p><h1>Things<br><em>I see.</em></h1><p class="lead">Two projects, two ways of looking. Choose one to step into.</p></div>
 <div class="project-choice">
 <a class="project-card" href="#orchard"><span class="project-cover"><img src="${orchardImages[12]}" alt="" decoding="async"></span><span class="tiny">01 · PHOTO DIARY · AUTUMN 2026</span><h2>An Orchard Afternoon</h2><p>Twenty photographs, in the order of the day.</p><p class="project-steps">${chapterLabels.join(' → ')}</p><span class="project-go">Follow the afternoon →</span></a>
-<a class="project-card" href="slices-of-life.html"><span class="project-cover">${slice('rain-1')+slice('outside-2')+slice('candlelight-3')}</span><span class="tiny">02 · PRINT SERIES · FALL 2026</span><h2>Slices of Life</h2><p>Four triptychs, twelve photographs, a shift in distance.</p><p class="project-steps">Rain · Sharing · Outside · Candlelight</p><span class="project-go">Open the series →</span></a>
+<a class="project-card" href="slices-of-life.html"><span class="project-cover">${slice('rain-1')+slice('outside-2')+slice('candlelight-3')}</span><span class="tiny">02 · PRINT SERIES · FALL 2026</span><h2>Slices of Life</h2><p>Five triptychs, fifteen photographs, a shift in distance.</p><p class="project-steps">Rain · Sharing · Outside · Candlelight · Together</p><span class="project-go">Open the series →</span></a>
 </div>`;
 
 /* 2. The orchard reads as a timeline: a rail counts the frames and photographs arrive as you reach them. */
