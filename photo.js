@@ -33,8 +33,13 @@ if(v&&data&&v.showModal){
  F.forEach((f,k)=>{const b=d.createElement('button');b.type='button';b.className='film';b.setAttribute('aria-label','Frame '+f.no+', '+f.cap);b.innerHTML=`<img src="${f.thumb}" alt="" loading="lazy" decoding="async">`;b.onclick=()=>go(k);strip.append(b);});
  const show=k=>{i=(k+F.length)%F.length;const f=F[i];img.src=f.src;img.width=f.w;img.height=f.h;img.alt=f.cap;cap.textContent=f.no+'  '+f.cap;cnt.textContent=(i+1)+' / '+F.length;
   strip.querySelectorAll('.film').forEach((b,n)=>b.toggleAttribute('aria-current',n===i));strip.children[i]?.scrollIntoView({block:'nearest',inline:'center'});};
- const vt=fn=>(!d.startViewTransition||calm())?fn():d.startViewTransition(fn);
- const go=k=>vt(()=>show(k));
+ let moving=false;
+ const go=k=>{
+  if(!d.startViewTransition||calm()||moving){show(k);return;}
+  moving=true;
+  const t=d.startViewTransition(()=>show(k));
+  t.finished.catch(()=>{}).finally(()=>{moving=false;});
+ };
  const open=(btn)=>{from=btn;const k=+btn.dataset.i,thumb=btn.querySelector('img');
   if(!d.startViewTransition||calm()){show(k);v.showModal();return;}
   thumb.style.viewTransitionName='print';
@@ -43,7 +48,9 @@ if(v&&data&&v.showModal){
  d.querySelectorAll('.view[data-i]').forEach(b=>b.addEventListener('click',()=>open(b)));
  v.querySelector('.prev').onclick=()=>go(i-1);v.querySelector('.next').onclick=()=>go(i+1);
  v.querySelector('.close').onclick=()=>v.close();
- v.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);}});
+ addEventListener('keydown',e=>{if(!v.open)return;if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);}});
+ let sx=0,sy=0;v.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;});
+ v.addEventListener('pointerup',e=>{if(!v.open)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)<56||Math.abs(dx)<Math.abs(dy)*1.2)return;go(dx<0?i+1:i-1);});
  v.addEventListener('click',e=>{if(e.target===v)v.close();});
  v.addEventListener('close',()=>from?.focus({preventScroll:true}));
 }
