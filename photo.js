@@ -58,9 +58,21 @@ if(v&&data&&v.showModal){
 /* Orchard: one footpath. Scrolling draws the dots; each print settles onto the page once. */
 const route=d.querySelector('.route');
 if(!route)return;
-const stops=[...route.querySelectorAll('.stop')];
-const spine=()=>matchMedia('(max-width:720px)').matches?14:route.clientWidth/2;
+const stops=[...route.querySelectorAll('.stop')],list=route.querySelector('.route-stops');
+const spine=()=>route.clientWidth/2;
+/* Pack the two sides of the path separately: each print sits right under the last one on its own side,
+   and a little below the one before it on the other side, so the day still reads left, right, left… in order. */
+const pack=()=>{
+ route.classList.add('packed');
+ const gap=matchMedia('(max-width:720px)').matches?16:26,side=[0,0];let prevTop=0,prevH=0,bottom=0;
+ stops.forEach((s,i)=>{
+  const col=s.classList.contains('flip')?1:0,h=s.offsetHeight,top=i?Math.max(side[col],prevTop+prevH*.3):0;
+  s.style.top=top+'px';side[col]=top+h+gap;prevTop=top;prevH=h;bottom=Math.max(bottom,top+h);
+ });
+ list.style.height=bottom+'px';
+};
 const layout=()=>{
+ pack();
  const w=route.clientWidth,h=route.clientHeight;if(!w||!h)return;
  const svg=route.querySelector('.route-path');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
  const x=spine(),rr=route.getBoundingClientRect();
@@ -80,5 +92,6 @@ function tick(){
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick();});},{passive:true});
 route.addEventListener('focusin',e=>{const s=e.target.closest('.stop');if(s)s.classList.add('laid');});
-new ResizeObserver(layout).observe(route);layout();
+const ro=new ResizeObserver(layout);ro.observe(route);stops.forEach(s=>ro.observe(s)); // a note's height can change when the fonts arrive
+layout();
 })();

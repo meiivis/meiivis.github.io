@@ -894,6 +894,18 @@ body{background-image:url(paper-soft.png)}
  .is-orchard .stop figure,.is-orchard .stop.flip figure{width:min(100%,280px)}
  .is-orchard .stop .slip,.is-orchard .stop.flip .slip,.is-orchard .stop.alone .slip{margin:8px 0 0;max-width:18em}
 }
+/* packed walk: photo.js places each print under the last one on its side, so the two sides interleave */
+.is-orchard .route.packed .route-stops{display:block}
+.is-orchard .route.packed .stop{position:absolute;left:1%;margin:0}
+.is-orchard .route.packed .stop.flip{left:auto;right:1%}
+@media (min-width:721px){.is-orchard .route.packed .stop:has(img[height="1800"]:not([width="1800"])) figure{width:min(100%,206px)}} /* portrait prints a little narrower, so they are not twice as tall as the landscapes */
+@media (max-width:720px){
+ .is-orchard .route.packed .stop,.is-orchard .route.packed .stop.flip{width:calc(50% - 14px);margin:0;gap:8px}
+ .is-orchard .route.packed .stop{left:0}
+ .is-orchard .route.packed .stop.flip{left:auto;right:0}
+ .is-orchard .route.packed .stop figure{width:100%;padding:5px 5px 12px}
+ .is-orchard .route.packed .stop .slip{margin:0;max-width:none;font-size:12px;padding:8px 9px 9px}
+}
 @media (prefers-reduced-motion:no-preference){
  .js .is-orchard .stop:not(.laid) figure,
  .js .is-orchard .stop:not(.laid) .slip{opacity:0;transform:translateY(26px) rotate(var(--tilt,-1deg))}
