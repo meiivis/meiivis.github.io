@@ -26,7 +26,7 @@ const pool=d.getElementById('print-pool');
 if(pool){
  const P=JSON.parse(pool.textContent),slots=[...d.querySelectorAll('.pu-print')],btn=d.querySelector('.pu-shuffle'),status=d.getElementById('pu-status');
  const rots=[-8,-6,-3,3,5,9];let at=0,busy=false;
- const fill=(fig,item)=>{const img=fig.querySelector('img');img.srcset=item.srcset;img.src=item.src;img.alt=item.alt;img.width=item.w;img.height=item.h;fig.querySelector('figcaption').textContent=item.cap;};
+ const fill=(fig,item)=>{const img=fig.querySelector('img');fig.querySelectorAll('source').forEach(source=>{if(source.type==='image/avif')source.srcset=item.srcset;else source.removeAttribute('srcset');});img.srcset=item.srcset;img.src=item.src;img.alt=item.alt;img.width=item.w;img.height=item.h;fig.querySelector('figcaption').textContent=item.cap;};
  btn.addEventListener('click',()=>{
   if(busy)return;at=(at+slots.length)%P.length;
   const next=slots.map((_,k)=>P[(at+k)%P.length]);
