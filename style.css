@@ -916,3 +916,19 @@ body{background-image:url(paper-soft.png)}
  .js .is-orchard .stop:focus-within figure,
  .js .is-orchard .stop:focus-within .slip{opacity:1}
 }
+
+.hello.postcard{max-width:740px;margin:28px auto;padding:10px;background:none;clip-path:none}
+.post-face{container-type:inline-size;background:var(--grain),var(--paper);color:var(--postink);border:1px solid currentColor;box-shadow:4px 5px var(--ink);padding:4%;margin-bottom:24px}
+.post-top{display:flex;align-items:center;gap:10px;font:500 clamp(12px,3cqw,17px) var(--mono);text-align:left}
+.post-place{margin-right:auto}
+.post-stamp{background:var(--sheet);padding:5px;border:2px dashed var(--paper);transform:rotate(5deg)}
+.post-stamp svg{width:clamp(33px,8cqw,54px);height:auto}
+.post-mark{border:3px double;border-radius:50%;width:clamp(42px,10cqw,68px);aspect-ratio:1;display:grid;place-items:center;transform:translateX(18px) rotate(-17deg);z-index:1}
+.post-face .hello-word,.post-face .post-message{display:flex;align-items:center;justify-content:center;min-height:max(148px,32cqw);margin:8px auto}
+.post-face [hidden]{display:none!important}
+.post-face .hello-word{font-size:var(--size)}
+.post-face .hello-word .sc{font-size:1em}
+.post-face .post-message{font:italic 500 clamp(17px,4cqw,26px)/1.45 var(--serif);max-width:32ch;text-align:left}
+.post-face .post-message:is(:lang(zh),:lang(ja)){font-style:normal}
+.postcard .post-turn{background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:inherit}
+.postcard .hello-langs button{padding:8px 12px}
