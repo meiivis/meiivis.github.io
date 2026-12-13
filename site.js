@@ -62,11 +62,48 @@ const spread=d.getElementById('hello');
 if(spread){
  const words=[['en','HELLO'],['zh','你好'],['fr','BONJOUR'],['ja','こんにちは']],rot=[-8,6,-4,9,-5,3,-7],papers=['#d6e98f','#f2b9d5','#c4a6df','#c5e0c4','#fffdf9'];
  const line=spread.querySelector('.hello-word'),btns=[...spread.querySelectorAll('.hello-langs button')],triggers=[...d.querySelectorAll('[data-hello]')];let from=null;
- const set=i=>{const [lang,w]=words[i];line.lang=lang;line.replaceChildren();const t=d.createElement('span');t.className='vh';t.textContent=btns[i].textContent;line.append(t);
-  [...w].forEach((c,k)=>{const s=d.createElement('span');s.className='sc f'+(k%4)+(calm()?'':' drop');s.textContent=c;s.setAttribute('aria-hidden','true');s.style.setProperty('--r',rot[k%7]+'deg');s.style.setProperty('--p',papers[k%5]);s.style.setProperty('--d',k);line.append(s);});
+ const cards=[
+  ['New York','NYC','If you were here, I’d take you on a walk with my camera. We’d probably stop every few steps.','#f5e3a3','#92405d','M6 44V26H15V17H21V11H24V3H26V11H29V17H34V31H39V22H46V44Z'],
+  ['上海','SHA','你好呀！如果你来上海，我想带你去走走。走累了就找家小店，坐下来慢慢聊。','#f2b9d5','#883b53','M11 45L21 28A8 8 0 0 1 23 14L25 2L27 14A8 8 0 0 1 29 28L39 45H34L25 31L16 45ZM3 48H47'],
+  ['Paris','PAR','On fait un tour à pied ? Je te laisse choisir la première rue, et moi, je choisis la suivante.','#c4a6df','#463775','M5 45Q22 28 25 3Q28 28 45 45H35Q25 29 15 45ZM13 32H37M19 19H31'],
+  ['京都','KYO','こんにちは。京都の夏は暑かったけど、浴衣で歩いた日のこと、今でもよく覚えています。','#c5e0c4','#285d46','M3 9Q25 14 47 9L45 14H36L39 46H34L32 23H18L16 46H11L14 14H5ZM8 19H42V22H8Z']
+ ];
+ const face=d.createElement('div');
+ face.className='post-face';
+ spread.classList.add('postcard');
+ spread.querySelector('.hello-hand').replaceWith(face);
+ face.innerHTML='<div class="post-top"><span class="post-place"></span><span class="post-mark" aria-hidden="true"></span><span class="post-stamp" aria-hidden="true"><svg viewBox="0 0 50 50" width="48" height="48"><path fill="currentColor" stroke="currentColor"/></svg></span></div><p class="post-message" hidden></p><button class="post-turn" type="button">Turn over ↻</button>';
+ const note=face.querySelector('.post-message'),turn=face.querySelector('.post-turn');
+ note.before(line);
+ spread.querySelector('.hello-note').firstChild.textContent='';
+ spread.querySelector('.hello-note a').textContent='Write back ↗';
+ let back=false;
+ const showSide=()=>{
+  line.hidden=back;note.hidden=!back;
+  turn.textContent=back?'See the greeting ↺':'Turn over ↻';
+ };
+ turn.onclick=()=>{
+  back=!back;showSide();
+  if(!calm())face.animate([{transform:'perspective(900px) rotateY(-84deg)'},{transform:'none'}],{duration:450,easing:ease});
+ };
+ const set=i=>{
+  const [city,code,message,paper,ink,path]=cards[i];
+  const [lang,w]=words[i];
+  back=false;showSide();
+  face.style.setProperty('--paper',paper);
+  face.style.setProperty('--postink',ink);
+  face.querySelector('.post-place').textContent='M, moi  /  0'+(i+1)+'  ·  '+city;
+  face.querySelector('.post-stamp path').setAttribute('d',path);
+  const mark=face.querySelector('.post-mark');mark.textContent=code;
+  if(!calm())mark.animate([{opacity:0,scale:1.7},{opacity:1,scale:1}],{duration:250,easing:ease});
+  note.lang=lang;note.textContent=message;
+  line.lang=lang;line.replaceChildren();
+  line.style.setProperty('--size',Math.min(17,77/w.length)+'cqw');
+  const t=d.createElement('span');t.className='vh';t.textContent=btns[i].textContent;line.append(t);
+  [...w].forEach((c,k)=>{const s=d.createElement('span');s.className='sc f'+(k%4)+(calm()?'':' drop');s.textContent=c;s.setAttribute('aria-hidden','true');s.style.setProperty('--r',rot[k%7]+'deg');s.style.backgroundColor=papers[(k+i)%5];s.style.setProperty('--d',k);line.append(s);});
   btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));};
  btns.forEach((b,i)=>b.addEventListener('click',()=>set(i)));
- const fold=()=>{spread.hidden=true;triggers.forEach(t=>t.setAttribute('aria-expanded','false'));from?.focus({preventScroll:true});};
+ const fold=()=>{spread.hidden=true;triggers.forEach(t=>t.setAttribute('aria-expanded','false'));from?.focus();};
  triggers.forEach(t=>t.addEventListener('click',()=>{if(!spread.hidden)return fold();from=t;spread.hidden=false;triggers.forEach(x=>x.setAttribute('aria-expanded','true'));set(0);
   if(!calm())spread.animate([{transform:'scaleY(.2) rotate(-1deg)',opacity:0,transformOrigin:'top'},{transform:'none',opacity:1,transformOrigin:'top'}],{duration:520,easing:ease});
   spread.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest'});btns[0].focus({preventScroll:true});}));
