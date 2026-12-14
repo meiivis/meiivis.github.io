@@ -20,10 +20,10 @@ html:has(#desk[open]){overflow:hidden}
 #desk .lang2[data-k="1"]{background:var(--grain),#aa1825;color:#ffddd7;box-shadow:inset 0 0 0 7px #aa1825,inset 0 0 0 9px currentColor}
 #desk .cut.lang3{background:var(--grain),radial-gradient(#57764140 1px,transparent 2px) 0 0/7px 7px,#fdf5dd;color:#234632;font:700 87px/1 'Hiragino Maru Gothic ProN',sans-serif;border-radius:48%;height:105px}
 #desk .lang3:is([data-k="1"],[data-k="3"]){background:var(--grain),#c5e790;color:#264924;border-radius:10%}
-#desk .rotary{top:5%;left:7%;width:min(26vw,31vh,320px);padding:0;background:none;transform:rotate(-14deg);filter:drop-shadow(5px 11px 5px #142c25a6)}
-#desk .rotary:before{content:"";position:absolute;right:85%;top:20%;width:80%;height:55%;border:7px double #461822;border-top:0;border-radius:0 0 60% 60%;z-index:-1}
+#desk .rotary{top:5%;left:7%;width:min(26vw,31vh,320px);padding:0;background:none;transform:rotate(-14deg);filter:drop-shadow(2px 4px 2px #142c2577)}
+#desk .rotary svg{overflow:visible;pointer-events:none}
 #desk svg{display:block;width:100%}
-#desk .receiver{transition:transform .35s;transform-origin:center}
+#desk .receiver{transition:transform .35s;transform-origin:150px 45px}
 #desk .rotary:is(:hover,.calling) .receiver{transform:translateY(-10px) rotate(4deg)}
 #desk .rotary.calling .receiver{transform:translateY(-24px) rotate(12deg)}
 #desk .dial{transform-origin:150px 153px}
@@ -40,7 +40,9 @@ html:has(#desk[open]){overflow:hidden}
 #desk .desk-tip{position:absolute;bottom:11%;left:10%;max-width:45%;font:italic 500 clamp(16px,2.1vw,25px)/1.16 var(--serif);pointer-events:none}
 #desk .exit-desk{right:2%;top:2%;border-radius:50%;background:#fff5dd;font:32px/1 var(--sans);width:46px;height:46px}
 #desk.leaving{pointer-events:none}
-#desk.leaving:before,#desk.leaving button,#desk.leaving .desk-tip{animation:uncover .46s reverse both}
+#desk.leaving .letters{will-change:transform}
+#desk[open] .cut{will-change:transform,opacity}
+#desk.leaving:before,#desk.leaving button,#desk.leaving .desk-tip{animation:uncover .62s ease-in-out reverse both}
 @media(max-aspect-ratio:4/5){
  #desk .rotary{width:40vw;top:10%}
  #desk .step{right:6%;top:21%;font-size:13px;padding:8px}

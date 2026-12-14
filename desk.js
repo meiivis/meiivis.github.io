@@ -39,6 +39,7 @@ function schedule(){
  loop=setTimeout(()=>paint(page+1),page===0?3000:2650);
 }
 function paint(n,first=false){
+ if(closing)return;
  page=n;
  const w=desk.clientWidth,h=desk.clientHeight,N=words[n].length;
  const s=Math.min(w*[.147,.107,.244,.153][n],h*.208);
@@ -85,14 +86,34 @@ open.onclick=()=>{
  desk.classList.remove('leaving');closing=false;
  paint(0,true);
 };
-function close(){
+async function close(){
  if(closing)return;
- stop();hangup();closing=true;desk.classList.add('leaving');
- bits.forEach((el,i)=>{
-  el.className='cut';el.lang='en';el.textContent=String.fromCharCode(65+i);
-  move(el,home(i),550,i%6*20);
- });
- setTimeout(()=>{desk.close();open.setAttribute('aria-expanded','false');closing=false},calm.matches?0:680);
+ stop();hangup();closing=true;
+ const animations=[];
+ if(!calm.matches){
+  // Capture every position before changing the layout, even mid-flight.
+  const paths=bits.map((el,i)=>{
+   const from=el.getBoundingClientRect(),to=tiles[i].getBoundingClientRect();
+   return {start:getComputedStyle(el).transform,end:home(i),
+    dx:from.left+from.width/2-to.left-to.width/2,
+    dy:from.top+from.height/2-to.top-to.height/2};
+  });
+  desk.classList.add('leaving');
+  bits.forEach((el,i)=>{
+   const {start,end,dx,dy}=paths[i];
+   el.getAnimations().forEach(a=>a.cancel());
+   const timing={duration:690,delay:(i%7)*12,fill:'both',easing:'cubic-bezier(.42,0,.18,1)'};
+   // Keep the original greeting intact until the paper is almost home.
+   animations.push(el.animate([{transform:start},{transform:end}],timing),
+    el.animate([{opacity:1},{opacity:1,offset:.60},{opacity:0,offset:.96},{opacity:0}],timing),
+    tiles[i].animate([{translate:dx+'px '+dy+'px',opacity:0},
+     {offset:.60,opacity:0},{offset:.96,opacity:1},{translate:'0px 0px',opacity:1}],timing));
+  });
+  await Promise.allSettled(animations.map(a=>a.finished));
+ }
+ desk.close();
+ animations.forEach(a=>a.cancel());
+ open.setAttribute('aria-expanded','false');closing=false;
 }
 desk.oncancel=e=>{e.preventDefault();close()};
 desk.onclick=e=>{if(!e.target.closest('button'))close()};
