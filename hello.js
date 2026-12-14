@@ -18,26 +18,37 @@ const stamp=i=>`<svg aria-hidden="true" viewBox="0 0 76 90">
  <path d="M10 65H66" stroke="currentColor"/>
  <text x="38" y="79" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">${cards[i][1]} · 0${i+1}</text></svg>`;
 const storage='moi-stamps-v1';
-let current=0, timer, opener;
+let current=0, opener, sealing=false;
 const saved=new Set();
 try{for(const i of JSON.parse(localStorage.getItem(storage)||'[]'))if(cards[i]&&Number.isInteger(i))saved.add(i)}catch{}
-const slots=cards.map((c,i)=>{
+// Keep older, non-sequential collections. Only one new letter can be opened.
+function pending(){return cards.findIndex((_,i)=>!saved.has(i))}
+const slots=cards.map((_,i)=>{
  const b=document.createElement('button');
- b.style.setProperty('--tone',c[3]); b.style.color=c[4];
- b.innerHTML=stamp(i);
- b.onclick=()=>show(i);
+ b.onclick=()=>{if(!sealing)show(i)};
  q('.album').append(b);return b;
 });
 function refresh(){
+ const next=pending(),done=next===-1;
  slots.forEach((b,i)=>{
-  b.classList.toggle('kept',saved.has(i));
+  const kept=saved.has(i),visible=kept||current===i;
+  b.disabled=!kept&&next!==i;
+  b.classList.toggle('kept',kept);
+  b.classList.toggle('mail',!visible&&!b.disabled);
   b.setAttribute('aria-pressed',current===i);
-  b.setAttribute('aria-label',names[i]+(saved.has(i)?', collected':', uncollected'));
+  b.setAttribute('aria-label',visible?names[i]+(kept?', collected':', ready to collect'):
+   b.disabled?'Stamp '+(i+1)+', locked':'Open the next letter');
+  if(visible){
+   b.style.setProperty('--tone',cards[i][3]);b.style.color=cards[i][4];
+   if(!b.firstChild)b.innerHTML=stamp(i);
+  }else{
+   b.removeAttribute('style');b.replaceChildren();
+  }
  });
- const done=saved.size===5;
- q('.tally').textContent=done?'Five hellos, all yours.':saved.size+' / 5 stamps collected';
+ const waiting=saved.has(current)&&!done;
+ q('.tally').textContent=done?'Five hellos, all yours.':saved.size+' / 5 collected  ·  '+(waiting?'New mail!':'Stamp this card to collect it.');
  q('.gift').hidden=!done;
- const text=done?'Next city':saved.has(current)?'Next uncollected stamp':'Collect stamp';
+ const text=done?'Next city':waiting?'Open next letter':'Collect stamp';
  q('.collect').textContent=text+' ↗';
  q('.postage').setAttribute('aria-label',text+', '+names[current]);
 }
@@ -46,7 +57,7 @@ function side(reverse){
  q('.turn').textContent=reverse?'Front ↺':'Turn over ↻';
 }
 function show(i){
- clearTimeout(timer);timer=null;
+ if(!saved.has(i)&&pending()!==i)return;
  current=i;side(false);
  const [city,code,msg,tone,ink]=cards[i];
  const letter=q('.letter');
@@ -68,37 +79,36 @@ function show(i){
  });
  refresh();
 }
-function next(){
- for(let n=1;n<=5;n++){
-  const i=(current+n)%5;
-  if(saved.size===5||!saved.has(i))return i;
- }
-}
 function collect(){
- if(timer)return;
- if(saved.has(current))return show(next());
+ if(sealing)return;
+ if(saved.has(current))return show(pending()<0?(current+1)%cards.length:pending());
+ if(current!==pending())return;
  saved.add(current);
  try{localStorage.setItem(storage,JSON.stringify([...saved]))}catch{}
- refresh();
  const seal=q('.seal');seal.hidden=false;
- if(!reduced.matches)seal.animate([{scale:2.4,opacity:0},{scale:.9,opacity:1},{scale:1}],{duration:340});
- if(saved.size<5)timer=setTimeout(()=>show(next()),reduced.matches?350:750);
+ refresh();
+ if(!reduced.matches){
+  sealing=true;
+  seal.animate([{scale:2.4,opacity:0},{scale:.9,opacity:1},{scale:1}],{duration:340});
+  slots[current].animate([{scale:1.45,rotate:'12deg'},{scale:1,rotate:'0deg'}],{duration:400,easing:'ease-out'});
+  setTimeout(()=>{sealing=false},400);
+ }
 }
 q('.collect').onclick=q('.postage').onclick=collect;
 q('.turn').onclick=()=>{
- clearTimeout(timer);timer=null;side(q('.reverse').hidden);
+ side(q('.reverse').hidden);
  if(!reduced.matches)q('.letter').animate([{transform:'perspective(850px) rotateY(-78deg)'},{transform:'none'}],{duration:360,easing:'ease-out'});
 };
 document.querySelectorAll('[data-hello]').forEach(b=>{
  b.setAttribute('aria-haspopup','dialog');
  b.onclick=()=>{
   opener=b;b.setAttribute('aria-expanded','true');book.showModal();
-  show(saved.size===5?0:cards.findIndex((_,i)=>!saved.has(i)));
+  show(pending()<0?0:pending());
   book.scrollTop=0;q('.postage').focus({preventScroll:true});
  };
 });
 q('.fold').onclick=()=>book.close();
-book.onclose=()=>{clearTimeout(timer);opener.setAttribute('aria-expanded','false');opener.focus()};
+book.onclose=()=>{sealing=false;opener.setAttribute('aria-expanded','false');opener.focus()};
 book.onclick=e=>{if(e.target===book){const r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()}};
 const phrases=['A little hello for you.','Hello, stranger!','Bonjour, toi !','¡Hola, hola!','Hello from M, moi.'];
 const phrase=phrases[Math.floor(Math.random()*phrases.length)];

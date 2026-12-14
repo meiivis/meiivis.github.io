@@ -27,9 +27,15 @@ html:has(#hello[open]){overflow:hidden}
 #hello .album{display:flex;justify-content:space-evenly}
 #hello .album button{transform:rotate(-4deg)}
 #hello .album button:nth-child(even){transform:rotate(4deg)}
-#hello .album button:not(.kept) svg{opacity:.38;filter:grayscale(1)}
+#hello .album button{aspect-ratio:76/90;position:relative}
+#hello .album button:disabled{cursor:default;border:1px dashed #a99a87;filter:none;background:#ddcdb224}
+#hello .album button:disabled::before{content:"✳";color:#bda991;font-size:4cqw}
+#hello .album button.mail{background:var(--grain),#f8bacb;aspect-ratio:1.36;align-self:center;border:1px solid #903346;min-height:0}
+#hello .album button.mail::before{content:"";position:absolute;inset:0;background:#fff2d9;clip-path:polygon(0 0,100% 0,50% 65%)}
+#hello .album button.mail::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;color:#962644;font:4cqw var(--serif)}
+#hello .album button.kept::after{content:"✓";position:absolute;bottom:-4px;right:-4px;background:#27583f;color:white;border-radius:50%;width:1.45em;line-height:1.45;font-size:clamp(11px,2cqw,14px)}
 #hello .album button[aria-pressed=true]{outline:1px dashed currentColor;outline-offset:4px}
-#hello .album button:hover,#hello .postage:hover{transform:translateY(-4px) rotate(-2deg)}
+#hello .album button:enabled:hover,#hello .postage:hover{transform:translateY(-4px) rotate(-2deg)}
 #hello .tally{text-align:center;margin:4cqw 0 0;font:500 13px var(--mono)}
 #hello .gift{justify-content:center;flex-wrap:wrap;margin-top:12px;font:600 clamp(13px,2.6cqw,17px) var(--sans)}
 @media(prefers-reduced-motion:reduce){#hello button{transition:none!important}}
