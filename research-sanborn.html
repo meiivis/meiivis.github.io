@@ -21,6 +21,23 @@
 .proofs div+div{background:var(--lavpale)}
 .proofs strong{display:block;font:500 clamp(23px,3vw,32px) var(--serif);margin:8px 0}
 .lr-body code{overflow-wrap:anywhere;font-size:.85em}
+#leaves button{width:50%;font:inherit;color:var(--ink);background:transparent;border:0;padding:0;cursor:zoom-in}
+#leaves button:hover img{outline:3px solid var(--green);outline-offset:-3px}
+#pair{border:0;background:var(--mint);color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#loupe{margin:auto;width:min(96vw,1100px);height:94dvh;max-height:96dvh;max-width:96vw;padding:10px;background:var(--sheet);color:var(--ink);border:0;font:500 16px var(--sans)}
+#loupe[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+#loupe::backdrop{background:#291b38cf}
+html:has(#loupe[open]){overflow:hidden}
+.tools{display:flex;align-items:center;gap:6px}
+.tools button{font:inherit;background:var(--mint);color:inherit;cursor:pointer;min-width:44px;height:44px;border:0}
+.tools button:disabled{opacity:.4}
+.tools #close-map,.tools a{margin-left:auto}
+.tools #close-map{background:var(--pink);font-size:26px}
+.tools a{font-size:14px}
+#pane{overflow:auto;overscroll-behavior:contain;background:var(--paper);display:flex;align-items:flex-start}
+#detail{display:block;max-width:none;max-height:none;flex:none;margin:auto;height:auto;cursor:zoom-in}
+#detail[data-enlarged]{cursor:grab}
+#detail:active{cursor:grabbing}
 </style></head>
 <body class="is-longread"><a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><a class="logo" href="index.html" aria-label="M, moi, home">M, moi<span aria-hidden="true">✳</span></a>
@@ -32,12 +49,18 @@
 <div class="lr-grid"><nav class="lr-toc" aria-label="Sections"><ol><li><a href="#atlas">Brooklyn atlas</a></li><li><a href="#retrieval">Retrieval</a></li><li><a href="#checks">Two scan checks</a></li><li><a href="#handoff">Handoff</a></li></ol></nav>
 <div class="lr-body">
 <section id="atlas"><h2><span class="sn">1</span>Reading a Brooklyn atlas</h2>
-<p>These are the two scans I checked, one from each volume. To see how a single map splits across two images, choose images 12 and 13 from Volume 1. Their source IDs end in <strong>0005L</strong> and <strong>0005R</strong>. That last letter tells you which half you’re looking at. The atlas opens with an index, so the numbering is already offset before you reach the first street.</p>
+<p>I checked two scans of Brooklyn, one from each volume. Open a map and zoom in until you can read the street names.</p>
 <figure class="atlas-book">
 <div class="atlas-bar"><button type="button" id="prev" aria-label="Previous spread">←</button><label>Brooklyn <select id="spread" aria-label="Image numbers"></select></label><button type="button" id="next" aria-label="Next spread">→</button></div>
 <div id="leaves" aria-live="polite"></div>
-<figcaption>Sanborn Map Company, 1886–87 · <a href="https://www.loc.gov/item/sanborn05791_001/">Library of Congress</a><br>Open either scan to zoom in at the Library.</figcaption>
+<figcaption>Sanborn Map Company, 1886–87 · <a href="https://www.loc.gov/item/sanborn05791_001/">Library of Congress</a><br><span id="hint">Select a map to enlarge it.</span></figcaption>
 </figure>
+<dialog id="loupe" aria-labelledby="scan-title">
+<div class="tools"><strong id="scan-title"></strong><button id="close-map" aria-label="Close map">×</button></div>
+<div id="pane" tabindex="0" role="region" aria-label="Map preview, scroll to pan"><img id="detail" alt=""></div>
+<div class="tools"><button id="smaller" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map to window">Fit</button><button id="larger" aria-label="Zoom in">+</button><a id="original" href="https://www.loc.gov/">Original scan ↗</a></div>
+</dialog>
+<p>Try <button id="pair">images 12 and 13</button> from Volume 1. Their source IDs end in <strong>0005L</strong> and <strong>0005R</strong>, the left and right halves of one plate. The atlas starts with an index, so the image and plate numbers differ before you reach the first street.</p>
 <p>The pair I’d send a colleague is the atlas ID <code>sanborn05791_001</code> and the image number. Together they point to one scan, even if the page has no printed number.</p></section>
 <section id="retrieval"><h2><span class="sn">2</span>Getting the full scan</h2>
 <p>I worked on discovery and downloads for our NYU team. Our December catalog lists <strong>35,119 atlases</strong> and <strong>440,143 image links</strong>. You can browse by place and year, pick a volume and preview the sheets before opening Colab.</p>
@@ -58,15 +81,55 @@ const ids=["05791_01_1886-ind1", "05791_01_1886-0000L", "05791_01_1886-0000R", "
 menu.add(new Option('My two samples',-2));
 menu.add(new Option('Vol. 1 · Index',0));
 for(let i=2;i<ids.length;i+=2)menu.add(new Option('Vol. 1 · Images '+i+'–'+(i+1),i));
+const get=id=>document.getElementById(id),box=get('loupe'),pane=get('pane'),detail=get('detail');
+let zoom=1;
+function resize(z){
+ const x=(pane.scrollLeft+pane.clientWidth/2)/pane.scrollWidth,y=(pane.scrollTop+pane.clientHeight/2)/pane.scrollHeight;
+ zoom=Math.min(8,Math.max(1,z));
+ detail.style.width=Math.floor(Math.min(pane.clientWidth,pane.clientHeight*detail.naturalWidth/detail.naturalHeight)*zoom)+'px';
+ detail.toggleAttribute('data-enlarged',zoom>1);
+ get('larger').disabled=zoom>=8;get('smaller').disabled=zoom<=1;
+ pane.scrollLeft=x*pane.scrollWidth-pane.clientWidth/2;pane.scrollTop=y*pane.scrollHeight-pane.clientHeight/2;
+}
+get('close-map').onclick=()=>box.close();
+get('larger').onclick=()=>resize(zoom*2);
+get('smaller').onclick=()=>resize(zoom/2);
+get('fit').onclick=()=>resize(1);
+window.addEventListener('resize',()=>{if(box.open&&detail.naturalWidth)resize(zoom)});
+let drag;
+detail.draggable=false;
+detail.onpointerdown=e=>{
+ if(e.pointerType==='touch'||e.button!==0)return;
+ drag=[e.clientX,e.clientY,pane.scrollLeft,pane.scrollTop];
+ detail.setPointerCapture(e.pointerId);
+};
+detail.onpointermove=e=>{
+ if(!drag)return;
+ pane.scrollLeft=drag[2]+drag[0]-e.clientX;pane.scrollTop=drag[3]+drag[1]-e.clientY;
+};
+detail.onlostpointercapture=()=>{drag=null};
+detail.onclick=()=>{if(zoom===1)resize(2)};
+function openMap(year,vol){
+ get('scan-title').textContent='Brooklyn, '+year+' · Vol. '+vol;
+ get('original').href='https://www.loc.gov/resource/g3804bm.g3804bm_g05791'+year+'0'+vol+'/seq-4/';
+ detail.alt='Brooklyn fire insurance map, '+year;
+ detail.onload=()=>resize(1);
+ detail.onerror=()=>{detail.onerror=null;detail.src='img/brooklyn'+year+'.jpg'};
+ detail.style.width='100%';
+ box.showModal();
+ detail.src='img/brooklyn-'+year+'.jpg';
+}
+get('pair').onclick=()=>{show(12);menu.focus({preventScroll:true});leaves.closest('figure').scrollIntoView({block:'center'})};
 function show(i){
+ get('hint').textContent=i===-2?'Select a map to enlarge it.':'Select a scan to open it at the Library.';
  menu.value=i; prev.disabled=i===-2;next.disabled=i===ids.length-1;
  leaves.replaceChildren();
  if(i===-2){
   for(const vol of [1,2]){
-   const a=document.createElement('a'),img=new Image(),year=1885+vol;
-   a.href='https://www.loc.gov/item/sanborn05791_00'+vol+'/?sp=4';
+   const a=document.createElement('button'),img=new Image(),year=1885+vol;
+   a.onclick=()=>openMap(year,vol);
    img.src='img/brooklyn'+year+'.jpg';img.alt='Brooklyn fire insurance map, '+year;
-   a.append(img,year+' · Vol. '+vol+' ↗');leaves.append(a);
+   a.append(img,year+' · Vol. '+vol+' ＋');leaves.append(a);
   }
   return;
  }
