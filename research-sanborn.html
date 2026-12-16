@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding a page in 1886 Brooklyn. M, moi</title><meta name="description" content="Browse 61 images from a Brooklyn Sanborn atlas and see how I checked the full-resolution scans."><meta name="theme-color" content="#faf5ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://meiivis.github.io/research-sanborn.html"><meta property="og:type" content="website"><meta property="og:site_name" content="M, moi"><meta property="og:title" content="Finding a page in 1886 Brooklyn. M, moi"><meta property="og:description" content="Browse 61 images from a Brooklyn Sanborn atlas and see how I checked the full-resolution scans."><meta property="og:url" content="https://meiivis.github.io/research-sanborn.html"><meta property="og:image" content="https://meiivis.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="M, moi: cut-out letters on cream paper, a personal alphabet by Mavis Meixuan Liu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://meiivis.github.io/og.jpg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Fraunces-normal-300_800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><style>
+.atlas-book{margin:36px 0 28px;padding:14px;background:var(--sheet);box-shadow:0 6px 16px #3928471c;position:relative;font:500 15px/1.5 var(--sans)}
+.atlas-book:before{content:"";position:absolute;top:-12px;left:37%;width:26%;height:24px;background:#c5e0c4dc;transform:rotate(-3deg)}
+.atlas-bar,.atlas-bar label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.atlas-bar label{justify-content:center;flex:1}
+.atlas-bar button,.atlas-bar select{font:inherit;color:var(--ink);background:var(--mint);cursor:pointer;border:0;padding:6px;min-height:44px;min-width:44px}
+.atlas-bar button{font-size:22px;border-radius:50%}
+.atlas-bar button:disabled{opacity:.35}
+#leaves{display:flex;justify-content:center;margin:14px 0;gap:2px}
+#leaves a{width:50%;text-align:center;overflow-wrap:anywhere}
+#leaves img{display:block;width:100%;aspect-ratio: .7;object-fit:contain;background:var(--paper);margin-bottom:8px}
+#leaves a:only-child{width:50%}
+#leaves a:hover{color:var(--berry-text)}
+.proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:22px 0;font:500 15px var(--sans)}
+.proofs div{background:var(--mint);padding:18px}
+.proofs div+div{background:var(--lavpale)}
+.proofs strong{display:block;font:500 clamp(23px,3vw,32px) var(--serif);margin:8px 0}
+.lr-body code{overflow-wrap:anywhere;font-size:.85em}
+</style></head>
+<body class="is-longread"><a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><a class="logo" href="index.html" aria-label="M, moi, home">M, moi<span aria-hidden="true">✳</span></a>
+<nav class="topnav" aria-label="Main"><a href="work.html">Work</a><a href="research.html" aria-current="page">Research</a><a href="photography.html">Photography</a><a href="projects.html">Builds</a><a href="cv.html">CV</a><a href="cv.html#contact">Contact</a></nav><p class="issue">Vol. 01, winter 2026</p></header>
+<main id="main" tabindex="-1"><article class="longread" aria-labelledby="lr-h"><header class="lr-head"><div class="tabline stock-mint"><span>Sanborn Maps</span></div>
+<p class="kicker">Research note 02, historical maps</p><h1 id="lr-h">Finding a page in 1886 Brooklyn.</h1>
+<p class="dek">Ask me for page 12 and I’ll ask you which number you mean. The Library of Congress counts each scan. A single printed plate can span two scans.</p>
+<dl class="byline"><div><dt>My role</dt><dd>Mavis Liu, Undergraduate Research Assistant</dd></div><div><dt>At</dt><dd>New York University</dd></div><div><dt>Period</dt><dd>Oct 2026–present</dd></div><div><dt>Tools</dt><dd>Python, Colab, IIIF</dd></div></dl></header>
+<div class="lr-grid"><nav class="lr-toc" aria-label="Sections"><ol><li><a href="#atlas">Brooklyn, Vol. 1</a></li><li><a href="#retrieval">Retrieval</a></li><li><a href="#checks">Two scan checks</a></li><li><a href="#handoff">Handoff</a></li></ol></nav>
+<div class="lr-body">
+<section id="atlas"><h2><span class="sn">1</span>Two halves of a map</h2>
+<p>Try images 12 and 13. Their source IDs end in <strong>0005L</strong> and <strong>0005R</strong>. That last letter tells you which half you’re looking at. The atlas opens with an index, so the numbering is already offset before you reach the first street.</p>
+<figure class="atlas-book">
+<div class="atlas-bar"><button type="button" id="prev" aria-label="Previous spread">←</button><label>Brooklyn, Vol. 1 <select id="spread" aria-label="Image numbers"></select></label><button type="button" id="next" aria-label="Next spread">→</button></div>
+<div id="leaves" aria-live="polite"></div>
+<figcaption>Sanborn Map Company, 1886 · <a href="https://www.loc.gov/item/sanborn05791_001/">Library of Congress</a><br>Open either scan to zoom in at the Library.</figcaption>
+</figure>
+<p>The pair I’d send a colleague is the atlas ID <code>sanborn05791_001</code> and the image number. Together they point to one scan, even if the page has no printed number.</p></section>
+<section id="retrieval"><h2><span class="sn">2</span>Getting the full scan</h2>
+<p>I worked on discovery and downloads for our NYU team. Our December catalog lists <strong>35,119 atlases</strong> and <strong>440,143 image links</strong>. You can browse by place and year, pick a volume and preview the sheets before opening Colab.</p>
+<p>During my first tests, the Library’s page list opened in a browser but returned a 403 error in Colab. I had to upload it by hand. We later found the image service links in the Library’s item records. For supported atlases, the notebook can now look them up directly.</p>
+<p>In Colab, I can request a few images or a whole volume with exclusions. The notebook retrieves full-size JPEGs through IIIF or TIFFs when the Library lists them.</p></section>
+<section id="checks"><h2><span class="sn">3</span>Can I read the buildings?</h2>
+<p>I tested one detail sheet from each of two Brooklyn volumes. First I compared the downloaded dimensions with the Library’s records. Then I opened the original files to see whether I could read the lettering and distinguish individual buildings.</p>
+<div class="proofs"><div>1886 · Vol. 1<strong>5,728 × 8,268</strong>pixels</div><div>1887 · Vol. 2<strong>5,767 × 8,267</strong>pixels</div></div>
+<p>Both scans matched their expected dimensions and passed my visual check. That gives us two verified examples. We still need to check coverage in Sunset Park and distinguish street maps from keys and indexes across other volumes.</p></section>
+<section id="handoff"><h2><span class="sn">4</span>Picking up where I left off</h2>
+<p>I wrote the Quick Start guide around the same image 12 shown above. A teammate can preview it, download it, then run the same request again. The notebook skips an existing copy in the requested format and reports any failed image numbers for retry.</p>
+<p>Our shared catalog keeps two identities for each download. One comes from the Library’s source ID. The other is a SHA-256 hash of the file itself, so the team can reconnect a moved file to its record.</p>
+<p>My part of the project ends with a traceable scan. The next research question is how to place those scans on a modern map.</p></section>
+</div></div><nav class="next-file" aria-label="Next note"><a href="research-luwa.html"><span>Next file</span> Reading wear on stone tools</a></nav></article></main>
+<script>
+(()=>{
+const ids=["05791_01_1886-ind1", "05791_01_1886-0000L", "05791_01_1886-0000R", "05791_01_1886-0001L", "05791_01_1886-0001R", "05791_01_1886-0002L", "05791_01_1886-0002R", "05791_01_1886-0003L", "05791_01_1886-0003R", "05791_01_1886-0004L", "05791_01_1886-0004R", "05791_01_1886-0005L", "05791_01_1886-0005R", "05791_01_1886-0006L", "05791_01_1886-0006R", "05791_01_1886-0007L", "05791_01_1886-0007R", "05791_01_1886-0008L", "05791_01_1886-0008R", "05791_01_1886-0009L", "05791_01_1886-0009R", "05791_01_1886-0010L", "05791_01_1886-0010R", "05791_01_1886-0011L", "05791_01_1886-0011R", "05791_01_1886-0012L", "05791_01_1886-0012R", "05791_01_1886-0013L", "05791_01_1886-0013R", "05791_01_1886-0014L", "05791_01_1886-0014R", "05791_01_1886-0015L", "05791_01_1886-0015R", "05791_01_1886-0016L", "05791_01_1886-0016R", "05791_01_1886-0017L", "05791_01_1886-0017R", "05791_01_1886-0018L", "05791_01_1886-0018R", "05791_01_1886-0019L", "05791_01_1886-0019R", "05791_01_1886-0020L", "05791_01_1886-0020R", "05791_01_1886-0021L", "05791_01_1886-0021R", "05791_01_1886-0022L", "05791_01_1886-0022R", "05791_01_1886-0023L", "05791_01_1886-0023R", "05791_01_1886-0024L", "05791_01_1886-0024R", "05791_01_1886-0025L", "05791_01_1886-0025R", "05791_01_1886-0026L", "05791_01_1886-0026R", "05791_01_1886-0027L", "05791_01_1886-0027R", "05791_01_1886-0028L", "05791_01_1886-0028R", "05791_01_1886-0029L", "05791_01_1886-0029R"],base='https://tile.loc.gov/image-services/iiif/service:gmd:gmd380m:g3804m:g3804bm:g3804bm_g05791188601:',menu=document.querySelector('#spread'),leaves=document.querySelector('#leaves'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+menu.add(new Option('Index · 1',0));
+for(let i=2;i<ids.length;i+=2)menu.add(new Option('Images '+i+'–'+(i+1),i));
+function show(i){
+ menu.value=i; prev.disabled=i===0;next.disabled=i===ids.length-1;
+ leaves.replaceChildren();
+ for(const n of i?[i,i+1]:[1]){
+ const a=document.createElement('a'),img=new Image(),id=ids[n-1];
+ a.href='https://www.loc.gov/resource/g3804bm.g3804bm_g05791188601/seq-'+n+'/';
+ img.alt='Brooklyn, image '+n;
+ img.onerror=()=>{img.remove();a.prepend('Preview unavailable · Open scan ');};
+ img.src=base+id+'/full/pct:25/0/default.jpg';
+ a.append(img,'Image '+n+' · '+id.split('-').pop()+' ↗');leaves.append(a);
+ }
+}
+prev.onclick=()=>show(+menu.value-2);next.onclick=()=>show(+menu.value+2);
+menu.onchange=()=>show(+menu.value);show(12);
+})();
+</script><footer class="colophon"><div class="foot-alpha"><p class="foot-label">A personal alphabet</p><ol class="strip" aria-label="The alphabet, live letters"><li class="chip" aria-hidden="true" style="--r:-4.0deg"><span>A</span></li><li><a class="chip live" href="projects.html" style="--r:2.5deg"><span>B</span><span class="vh">, Builds</span></a></li><li><a class="chip live" href="cv.html" style="--r:-1.5deg"><span>C</span><span class="vh">, CV</span></a></li><li class="chip" aria-hidden="true" style="--r:4.5deg"><span>D</span></li><li class="chip" aria-hidden="true" style="--r:-3.0deg"><span>E</span></li><li class="chip" aria-hidden="true" style="--r:1.5deg"><span>F</span></li><li class="chip" aria-hidden="true" style="--r:-4.0deg"><span>G</span></li><li class="chip" aria-hidden="true" style="--r:2.5deg"><span>H</span></li><li class="chip" aria-hidden="true" style="--r:-1.5deg"><span>I</span></li><li class="chip" aria-hidden="true" style="--r:4.5deg"><span>J</span></li><li class="chip" aria-hidden="true" style="--r:-3.0deg"><span>K</span></li><li class="chip" aria-hidden="true" style="--r:1.5deg"><span>L</span></li><li><a class="chip live" href="cv.html#about" style="--r:-4.0deg"><span>M</span><span class="vh">, moi</span></a></li><li class="chip" aria-hidden="true" style="--r:2.5deg"><span>N</span></li><li><a class="chip live" href="photography-outfits.html" style="--r:-1.5deg"><span>O</span><span class="vh">, Outfits</span></a></li><li><a class="chip live" href="photography.html" style="--r:4.5deg"><span>P</span><span class="vh">, Photography</span></a></li><li class="chip" aria-hidden="true" style="--r:-3.0deg"><span>Q</span></li><li><a class="chip live" href="research.html" style="--r:1.5deg"><span>R</span><span class="vh">, Research</span></a></li><li class="chip" aria-hidden="true" style="--r:-4.0deg"><span>S</span></li><li class="chip" aria-hidden="true" style="--r:2.5deg"><span>T</span></li><li class="chip" aria-hidden="true" style="--r:-1.5deg"><span>U</span></li><li class="chip" aria-hidden="true" style="--r:4.5deg"><span>V</span></li><li><a class="chip live" href="work.html" style="--r:-3.0deg"><span>W</span><span class="vh">, Work</span></a></li><li class="chip" aria-hidden="true" style="--r:1.5deg"><span>X</span></li><li class="chip" aria-hidden="true" style="--r:-4.0deg"><span>Y</span></li><li class="chip" aria-hidden="true" style="--r:2.5deg"><span>Z</span></li></ol></div>
+<div class="foot-row"><p class="foot-names">M for Mavis. M for Meixuan. M for moi. M for me.</p>
+<p class="foot-contact"><a href="mailto:liumeixuan@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/mavisliuisme/" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
+<p class="foot-year"><span lang="zh">刘美萱</span> 2026 <a class="secret" href="and.html" title="There is always an and" aria-label="&amp;, the secret 27th letter">&amp;</a></p></div>
+</footer>
+<script src="site.js" defer></script></body></html>

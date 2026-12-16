@@ -87,7 +87,7 @@ d.querySelectorAll('.drawer').forEach(dr=>{
   const sheet=panels[i].querySelector('.file-sheet');if(animate&&sheet&&!calm()){sheet.getAnimations().forEach(a=>a.cancel());
    sheet.animate([{transform:'translateY(28px) rotate(-.6deg)',opacity:.35},{transform:'none',opacity:1}],{duration:420,easing:ease});}};
  tabs.forEach((t,i)=>{t.addEventListener('click',()=>{select(i,false,true);history.replaceState(null,'','#'+t.id.slice(4));});
-  t.addEventListener('keydown',e=>{const n=tabs.length;let k=null;if(e.key==='ArrowRight')k=(i+1)%n;if(e.key==='ArrowLeft')k=(i-1+n)%n;if(e.key==='Home')k=0;if(e.key==='End')k=n-1;if(k!==null){e.preventDefault();select(k,true,true);}});});
+  t.addEventListener('keydown',e=>{const n=tabs.length;let k=null;if(e.key==='ArrowRight')k=(i+1)%n;if(e.key==='ArrowLeft')k=(i-1+n)%n;if(e.key==='Home')k=0;if(e.key==='End')k=n-1;if(k!==null){e.preventDefault();select(k,true,true);history.replaceState(null,'','#'+tabs[k].id.slice(4));}});});
  const want=location.hash.slice(1),hit=tabs.findIndex(t=>t.id==='tab-'+want);
  select(hit<0?0:hit);if(hit>=0)dr.scrollIntoView({block:'start'});
  if(!calm()){dr.classList.add('stowed');seen.observe(dr);}
