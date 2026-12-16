@@ -11,10 +11,10 @@
 <p class="kicker">Research note 01, computer vision</p><h1 id="lr-h">Reproducing and evaluating computer vision research.</h1>
 <p class="dek">From material classification to 3D assembly: a ResNet-50 baseline on the LUWA dataset, and pretrained GARF inference on 3D point clouds.</p>
 <dl class="byline"><div><dt>Author</dt><dd>Mavis Meixuan Liu, Undergraduate Research Assistant</dd></div><div><dt>Lab</dt><dd>AI4CE Lab, New York University</dd></div><div><dt>Period</dt><dd>Sep 2026–present</dd></div><div><dt>Tools</dt><dd>PyTorch, ResNet-50, GARF, NYU HPC</dd></div></dl></header>
-<div class="lr-grid"><nav class="lr-toc" aria-label="Sections"><ol><li><a href="#q">Question</a></li><li><a href="#m">Method</a></li><li><a href="#e">Experiments</a></li><li><a href="#f">Findings</a></li><li><a href="#refs">References</a></li></ol></nav>
+<div class="lr-grid"><nav class="lr-toc" aria-label="Sections"><ol><li><a href="#q">Baseline</a></li><li><a href="#m">Method</a></li><li><a href="#e">Experiments</a></li><li><a href="#f">Findings</a></li><li><a href="#refs">References</a></li></ol></nav>
 <div class="lr-body">
 <section class="abstract" aria-label="Summary"><h2>Summary</h2><p>I reproduced the LUWA ResNet-50 material-classification baseline and reached 38.19% test accuracy, compared with the published 38.57%. I also ran pretrained GARF inference on 3D point clouds using PyTorch and NYU HPC, and visualized the predicted assemblies.</p></section>
-<section id="q"><h2><span class="sn">1</span>Research question</h2><p>Can a published baseline be reproduced from its released materials, and how close does the reproduction land?</p></section>
+<section id="q"><h2><span class="sn">1</span>The LUWA baseline</h2><p>I used the published ResNet-50 experiment as a starting point. My goal was to reproduce its material classification accuracy from the released data and code.</p></section>
 <section id="m"><h2><span class="sn">2</span>Method</h2><p>LUWA is a dataset of microscopic images for lithic use-wear analysis <a class="cite" href="#r1">[1]</a>. I trained and evaluated the ResNet-50 material-classification baseline and compared its test accuracy with the published number. Separately, I ran pretrained GARF <a class="cite" href="#r2">[2]</a> inference on 3D point clouds on NYU HPC.</p>
 </section>
 <section id="e"><h2><span class="sn">3</span>Experiments</h2><h3>3.1 ResNet-50 baseline on LUWA</h3>
