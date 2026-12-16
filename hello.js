@@ -28,7 +28,18 @@ const slots=cards.map((_,i)=>{
  b.onclick=()=>{if(!sealing)show(i)};
  q('.album').append(b);return b;
 });
+const shortcut=document.querySelector('.airmail');
+const cover=document.querySelector('.book-cover');
+function progress(){
+ const count=saved.size+' / '+cards.length;
+ shortcut.querySelector('small').textContent=count;
+ cover.querySelector('small').textContent=saved.size?'STAMPS '+count:'STAMP ALBUM';
+ cover.setAttribute('aria-label','Open stamp album, '+count+' collected');
+}
+progress();
+shortcut.hidden=false;
 function refresh(){
+ progress();
  const next=pending(),done=next===-1;
  slots.forEach((b,i)=>{
   const kept=saved.has(i),visible=kept||current===i;

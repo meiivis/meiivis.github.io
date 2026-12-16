@@ -26,11 +26,33 @@ const pool=d.getElementById('print-pool');
 if(pool){
  const P=JSON.parse(pool.textContent),slots=[...d.querySelectorAll('.pu-print')],btn=d.querySelector('.pu-shuffle'),status=d.getElementById('pu-status');
  const rots=[-8,-6,-3,3,5,9];let at=0,busy=false;
- const fill=(fig,item)=>{const img=fig.querySelector('img');fig.querySelectorAll('source').forEach(source=>{if(source.type==='image/avif')source.srcset=item.srcset;else source.removeAttribute('srcset');});img.srcset=item.srcset;img.src=item.src;img.alt=item.alt;img.width=item.w;img.height=item.h;fig.querySelector('figcaption').textContent=item.cap;};
+ const count=d.querySelector('.print-count');
+ const number=()=>count.textContent='Set '+(1+at/slots.length)+' / '+P.length/slots.length;
+ number();
+ btn.hidden=false;
+ const fill=(fig,item)=>{
+  const img=fig.querySelector('img'),link=fig.querySelector('a');
+  const picture=img.parentElement;
+  picture.querySelectorAll('source').forEach(source=>source.remove());
+  if(item.srcset){
+   for(const format of ['avif','webp']){
+    const source=d.createElement('source');
+    source.type='image/'+format;
+    source.sizes=img.sizes||'(max-width: 900px) 46vw, 24vw';
+    source.srcset=item.srcset.replaceAll('.avif','.'+format);
+    picture.insertBefore(source,img);
+   }
+   img.sizes=picture.firstElementChild.sizes;
+   img.srcset=item.srcset.replaceAll('.avif','.jpg');
+  }else img.removeAttribute('srcset');
+  img.src=item.src.replace('.avif','.jpg');
+  img.alt=item.alt;img.width=item.w;img.height=item.h;
+  link.href=item.href;link.textContent=item.cap;
+ };
  btn.addEventListener('click',()=>{
   if(busy)return;at=(at+slots.length)%P.length;
   const next=slots.map((_,k)=>P[(at+k)%P.length]);
-  next.forEach(it=>{const i=new Image();i.srcset=it.srcset;i.src=it.src;});
+  number();
   status.textContent='New prints: '+next.map(n=>n.cap).join('; ')+'.';
   if(calm()){slots.forEach((f,k)=>fill(f,next[k]));return;}
   busy=true;

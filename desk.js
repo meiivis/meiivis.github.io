@@ -2,6 +2,7 @@
 const desk=document.querySelector('#desk'),open=document.querySelector('[data-desk]');
 const tiles=[...document.querySelectorAll('.board-strip .tile')];
 const find=s=>desk.querySelector(s), phone=find('.rotary'), reply=find('.answer');
+const message=find('.answer span'),email=find('.answer a');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const words=['HELLO','BONJOUR','你好','こんにちは'],langs=['en','fr','zh','ja'];
 const order=[[7,4,11,8,14],[1,14,13,9,15,20,17],[13,7],[10,14,13,8,22]];
@@ -69,8 +70,8 @@ phone.onclick=()=>{
  if(!reply.hidden){hangup();schedule();return}
  stop();phone.classList.add('calling');reply.hidden=false;
  phone.setAttribute('aria-expanded','true');
- reply.textContent='Calling Mavis . . .';
- call=setTimeout(()=>{reply.textContent='Sorry, Mavis is out collecting hellos.';},1350);
+ email.hidden=true;message.textContent='Calling Mavis . . .';
+ call=setTimeout(()=>{message.textContent='Out collecting hellos.';email.hidden=false;},1350);
  try{
   ctx=new AudioContext();
   for(const t of [0,.45,.9])for(const hz of [480,620]){
@@ -116,7 +117,7 @@ async function close(){
  open.setAttribute('aria-expanded','false');closing=false;
 }
 desk.oncancel=e=>{e.preventDefault();close()};
-desk.onclick=e=>{if(!e.target.closest('button'))close()};
+desk.onclick=e=>{if(!e.target.closest('button, .answer'))close()};
 find('.exit-desk').onclick=close;
 find('.step').onclick=()=>{hangup();paint((page+1)%4)};
 find('.book-cover').addEventListener('click',()=>{stop();hangup()});
