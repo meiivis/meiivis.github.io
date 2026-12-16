@@ -47,31 +47,22 @@ html:has(#loupe[open]){overflow:hidden}
 <nav class="topnav" aria-label="Main"><a href="work.html">Work</a><a href="research.html" aria-current="page">Research</a><a href="photography.html">Photography</a><a href="projects.html">Builds</a><a href="cv.html">CV</a><a href="cv.html#contact">Contact</a></nav><p class="issue">Vol. 01, winter 2026</p></header>
 <main id="main" tabindex="-1"><article class="longread" aria-labelledby="lr-h"><header class="lr-head"><div class="tabline stock-mint"><span>Sanborn Maps</span></div>
 <p class="kicker">Research note 02, historical maps</p><h1 id="lr-h">Brooklyn, building by building.</h1>
-<p class="dek">What stood on this block before the apartments went up? A Sanborn fire insurance map might show a factory, the material of its walls and even the nearest hydrant. The hard part is finding that same block on today’s map.</p>
+<p class="dek">I built a Python notebook that lets our NYU team find Sanborn fire insurance maps, download full-resolution scans and trace each image back to the Library of Congress.</p>
 <div class="project-credit"><strong>Automatic Georeferencing, Stitching, and Interpretation of Sanborn Maps Using a VLM</strong>
 <span>NYU CUSP &amp; Civil Engineering · Principal investigator: Professor Debra Laefer</span></div>
 <dl class="byline"><div><dt>My role</dt><dd>Mavis Liu, Undergraduate Research Assistant</dd></div><div><dt>Project coordinator</dt><dd>Tanya Thomas, MS student</dd></div><div><dt>Period</dt><dd>Oct 2026–present</dd></div><div><dt>Tools</dt><dd>Python, Colab, IIIF</dd></div></dl></header>
-<div class="lr-grid"><nav class="lr-toc" aria-label="Sections"><ol><li><a href="#project">The research</a></li><li><a href="#retrieval">My contribution</a></li><li><a href="#checks">Checking the scans</a></li><li><a href="#atlas">Explore Brooklyn</a></li></ol></nav>
+<div class="lr-grid"><nav class="lr-toc" aria-label="Sections"><ol><li><a href="#retrieval">My workflow</a></li><li><a href="#checks">Scan checks</a></li><li><a href="#atlas">Explore Brooklyn</a></li></ol></nav>
 <div class="lr-body">
-<section id="project"><h2><span class="sn">1</span>From a scanned page to a city block</h2>
-<p>From the mid-1800s to the mid-1900s, Sanborn mapped more than 12,000 U.S. cities for fire insurers. By <a href="https://www.loc.gov/collections/sanborn-maps/articles-and-essays/sanborn-time-series/">comparing editions</a>, researchers can trace former industrial sites or look for water lines that have fallen out of use. Many scans lack searchable text and the coordinates needed to place them on a modern map.</p>
-<p>Our NYU project brief estimates that manually aligning a single sheet covering just two or three blocks can take <strong>15–20 minutes</strong>. The team is investigating two problems that can be tackled in parallel.</p>
-<h3>Which building does a label belong to?</h3>
-<p>A factory name might stretch across the building outline, its lot and the street. Even the lettering and map key can change between editions. The team aims to speed up training data labeling and teach a vision-language model (VLM) to connect text, symbols and lines to the features they describe.</p>
-<h3>Where do the sheets fit?</h3>
-<p>Neighboring sheets barely overlap and may face different directions. The team aims to rotate, match and stitch them together, then use street labels to align the result with a modern geographic information system (GIS). A street that has changed names or disappeared makes a tricky reference point.</p>
-</section>
-<section id="retrieval"><h2><span class="sn">2</span>How I collected the maps</h2>
-<p>My part comes before either of those steps. I built a Python workflow so researchers can find a sheet at the Library of Congress, download it at full resolution and trace it back to its source. Our team’s December catalog lists <strong>35,119 atlases</strong> with <strong>440,143 image links</strong>. A researcher can filter by city and year, preview a volume and choose the sheets they need.</p>
-<p>At first, I had to upload a list of pages by hand. The Library’s list opened in my browser, but the same request failed in Google Colab. We found another way in. The Library’s item records often include a link to each page’s image service, so the notebook can now look up those scans directly.</p>
-<p>Researchers can request individual sheets or a whole volume, with the option to skip specific pages. The notebook downloads full-size JPEGs through IIIF or TIFFs where available.</p>
-<div id="handoff"><p>I wrote a Quick Start guide so a teammate could repeat a download. The notebook skips files already saved in the requested format and lists failed images for retry. Our catalog records the source ID and a SHA-256 hash of the file, which helps us match a moved scan to its original record.</p></div></section>
-<section id="checks"><h2><span class="sn">3</span>Are the labels legible?</h2>
-<p>I tested one sheet from each of two Brooklyn volumes. Both downloads matched the dimensions listed by the Library. I also opened each image at full size to check that I could read the lettering and distinguish individual buildings.</p>
+<section id="retrieval"><h2 id="project"><span class="sn">1</span>From catalog to download</h2>
+<p>Our team is studying how to read building labels on historic maps and stitch the sheets together on a modern map. My job was to get the right scans into researchers’ hands.</p>
+<p>At first, I had to upload a page list by hand because Google Colab couldn’t open it. I updated the notebook to look up image links directly in the Library’s records when available. Researchers can now select a few sheets or a whole volume and download full-size JPEGs or available TIFFs.</p>
+<p id="handoff">I wrote a Quick Start guide so teammates could repeat a download, skip files they already had and retry just the sheets that failed.</p></section>
+<section id="checks"><h2><span class="sn">2</span>Checking the fine print</h2>
+<p>I checked one sheet from each of two Brooklyn volumes. Both matched the Library’s listed dimensions. At full size, I could read the labels and distinguish individual buildings.</p>
 <div class="proofs"><div>1886 · Vol. 1<strong>5,728 × 8,268</strong>pixels</div><div>1887 · Vol. 2<strong>5,767 × 8,267</strong>pixels</div></div>
-<p>These checks cover two sheets. We still need to establish which sheets cover Sunset Park and how reliably we can separate street maps from indexes and legends.</p></section>
-<section id="atlas"><h2><span class="sn">4</span>Explore Brooklyn, 1886–87</h2>
-<p>Open either sample and zoom in. Pick a street and follow the outlines of the buildings along it. The two sheets come from different volumes and show different parts of Brooklyn.</p>
+</section>
+<section id="atlas"><h2><span class="sn">3</span>Explore Brooklyn, 1886–87</h2>
+<p>Open either of the two sheets I checked and zoom in on a street.</p>
 <figure class="atlas-book">
 <div class="atlas-bar"><button type="button" id="prev" aria-label="Previous spread">←</button><label>Brooklyn <select id="spread" aria-label="Image numbers"></select></label><button type="button" id="next" aria-label="Next spread">→</button></div>
 <div id="leaves" aria-live="polite"></div>
@@ -82,8 +73,7 @@ html:has(#loupe[open]){overflow:hidden}
 <div id="pane" tabindex="0" role="region" aria-label="Map preview, scroll to pan"><img id="detail" alt=""></div>
 <div class="tools"><button id="smaller" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map to window">Fit</button><button id="larger" aria-label="Zoom in">+</button><a id="original" href="https://www.loc.gov/">Original scan ↗</a></div>
 </dialog>
-<p>Try <button id="pair">images 12 and 13</button> from Volume 1. Their source IDs end in <strong>0005L</strong> and <strong>0005R</strong>, the left and right halves of one plate. The atlas starts with an index, so the image and plate numbers differ before you reach the first street.</p>
-<p>That’s why I used the atlas ID <code>sanborn05791_001</code> and image number 12 in my guide. With those two details, a teammate can find the exact scan even when the printed number is missing.</p></section>
+<p>Try <button id="pair">images 12 and 13</button>. They’re two halves of one printed plate. That’s why my guide pairs the atlas ID with the scan number, so a teammate can find the same image.</p></section>
 </div></div><nav class="next-file" aria-label="Next note"><a href="research-luwa.html"><span>Next file</span> Reading wear on stone tools</a></nav></article></main>
 <script>
 (()=>{
