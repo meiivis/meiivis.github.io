@@ -48,10 +48,31 @@
   choose(whale,i=>{whale.dataset.step=i;caption.textContent=notes[i]});
  }
  const phone=one('.phone');
- if(phone)choose(phone,i=>{
-  const img=phone.querySelector('img');img.src='img/folio/'+['home_mood','task_list','add_bill'][i]+'.png';
-  img.alt=['Home screen with mood, task and bill summaries','Shared task list','New bill form with amount and roommate fields'][i];
- });
+ if(phone){
+  const viewer=one('#habita-view'),panels=[phone,viewer];
+  let current=0;
+  function screen(i){
+   current=i;
+   for(const panel of panels){
+    const el=panel.querySelector('iframe'),url='habita-'+['home','tasks','bills'][i]+'.html';
+    if((panel===phone||viewer.open)&&el.getAttribute('src')!==url)el.src=url;
+    el.title='Habita '+['home','tasks','add bill'][i]+', read-only preview';
+    panel.querySelectorAll('.choices button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+   }
+  }
+  const size=el=>{
+   const w=el.clientWidth;
+   if(!w)return;
+   const frame=el.querySelector('iframe');
+   frame.style.transform='scale('+w/460+')';
+   frame.style.height=Math.ceil(el.clientHeight*460/w)+'px';
+  };
+  const observer=new ResizeObserver(entries=>entries.forEach(e=>size(e.target)));
+  panels.forEach(panel=>{choose(panel,screen);observer.observe(panel.querySelector('.phone-body'))});
+  phone.querySelector('.expand-app').onclick=()=>{viewer.showModal();screen(current);size(viewer.querySelector('.phone-body'))};
+  viewer.querySelector('.app-bar button').onclick=()=>viewer.close();
+  viewer.onclick=e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close()}};
+ }
  const disc=one('.vinyl');
  if(disc)disc.onclick=()=>{
   const b=disc.getAttribute('aria-pressed')==='false';

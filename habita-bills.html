@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Habita · Bills preview</title><style>body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.habita-badge-notification {
+  border-radius: 999px;
+  background: var(--habita-accent);
+  color: var(--habita-button-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.05rem 0.45rem;
+}
+.habita-badge-notification-urgent {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+.habita-badge-notification--overlay {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+}:root{--habita-bg:#f7f8fa;--habita-card:#ffffff;--habita-text:#2d2f38;--habita-muted:#6b6f7d;--habita-accent:#4A90E2;--habita-border:#d4d7de;--habita-shadow:none;--habita-chip:#eef3ff;--habita-chip-text:#2c63d7;--habita-input:#ffffff;--habita-button-text:#ffffff}[data-look="s0"]{display:flex;flex-direction:column;height:100vh;background-color:var(--habita-bg)}
+[data-look="s1"]{display:flex;justify-content:space-between;align-items:center;background-color:var(--habita-card);padding:1rem 1.5rem;border-bottom:1px solid var(--habita-border);z-index:1}
+[data-look="s2"]{margin:0;font-weight:600;color:var(--habita-text)}
+[data-look="s3"]{color:inherit;text-decoration:none}
+[data-look="s4"]{background:var(--habita-card);border-radius:50%;border:1px solid rgba(74,144,226,0.25);padding:0.5rem 0.6rem;cursor:pointer;color:var(--habita-text);text-decoration:none;display:inline-block;position:relative}
+[data-look="s5"]{background-color:var(--habita-card);padding:10px 20px;border-bottom:1px solid var(--habita-border);font-weight:600;color:var(--habita-text)}
+[data-look="s6"]{flex:1;overflow-y:auto;overscroll-behavior:auto}
+[data-look="s7"]{padding:1.25rem;background-color:var(--habita-bg);min-height:100%;color:var(--habita-text)}
+[data-look="s8"]{display:flex;justify-content:space-between;align-items:center;background:var(--habita-card);padding:1rem 1.25rem;border-radius:16px;border:1px solid rgba(74,144,226,0.25);margin-bottom:1.25rem}
+[data-look="s9"]{margin:0;font-size:1.3rem;font-weight:600}
+[data-look="s10"]{background:var(--habita-accent);color:var(--habita-button-text);border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-weight:600;font-size:1.5rem;display:flex;align-items:center;justify-content:center;transition:transform 0.2s ease;opacity:1}
+[data-look="s11"]{display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:1rem;margin-bottom:1.5rem}
+[data-look="s12"]{background:var(--habita-card);padding:1rem;border-radius:12px;border:1px solid rgba(74,144,226,0.25);display:flex;flex-direction:column;align-items:center;gap:0.3rem}
+[data-look="s13"]{font-size:0.85rem;color:var(--habita-muted);font-weight:500}
+[data-look="s14"]{font-size:1.4rem;font-weight:700;color:var(--habita-accent)}
+[data-look="s15"]{background:var(--habita-card);padding:1.5rem;border-radius:16px;border:1px solid rgba(74,144,226,0.25);margin-bottom:1.5rem;display:flex;flex-direction:column;gap:1rem}
+[data-look="s16"]{background:var(--habita-input);border:1px solid var(--habita-border);border-radius:10px;padding:0.9rem;color:var(--habita-text);font-size:0.95rem;font-family:inherit}
+[data-look="s17"]{display:flex;flex-direction:column;gap:0.5rem}
+[data-look="s18"]{font-size:0.95rem;font-weight:600;color:var(--habita-text);margin-bottom:0.6rem;margin-top:0.3rem}
+[data-look="s19"]{display:flex;gap:0.75rem;flex-wrap:wrap}
+[data-look="s20"]{padding:0.75rem 1rem;border-radius:10px;border:none;cursor:pointer;font-size:0.9rem;font-weight:600;flex:1;min-width:120px;transition:all 0.2s ease;background-color:var(--habita-accent);color:#ffffff}
+[data-look="s21"]{padding:0.75rem 1rem;border-radius:10px;border:none;cursor:pointer;font-size:0.9rem;font-weight:600;flex:1;min-width:120px;transition:all 0.2s ease;background-color:var(--habita-chip);color:var(--habita-text)}
+[data-look="s22"]{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.3rem}
+[data-look="s23"]{font-size:1.05rem;font-weight:700;color:var(--habita-text);margin-bottom:0.5rem;margin-top:0.2rem}
+[data-look="s24"]{padding:0.6rem 1.1rem;border-radius:20px;border:none;cursor:pointer;font-size:0.9rem;font-weight:600;transition:all 0.2s ease;background-color:var(--habita-accent);color:#ffffff}
+[data-look="s25"]{padding:0.6rem 1.1rem;border-radius:20px;border:none;cursor:pointer;font-size:0.9rem;font-weight:600;transition:all 0.2s ease;background-color:var(--habita-chip);color:var(--habita-text)}
+[data-look="s26"]{background:var(--habita-input);border:1px solid var(--habita-border);border-radius:10px;padding:0.9rem;color:var(--habita-text);font-size:0.95rem;font-family:inherit;min-height:80px;resize:vertical}
+[data-look="s27"]{display:flex;gap:0.75rem;margin-top:0.5rem}
+[data-look="s28"]{background:var(--habita-chip);color:var(--habita-text);border:none;padding:0.9rem;border-radius:10px;cursor:pointer;font-weight:600;font-size:0.95rem;min-width:100px}
+[data-look="s29"]{background:var(--habita-accent);color:#ffffff;border:none;padding:0.9rem;border-radius:10px;cursor:pointer;font-weight:600;font-size:0.95rem;flex:1;transition:opacity 0.2s ease;opacity:1}
+[data-look="s30"]{display:flex;gap:0.6rem;margin-bottom:1.25rem;flex-wrap:wrap}
+[data-look="s31"]{border:1px solid var(--habita-border);border-radius:999px;background:var(--habita-chip);font-size:0.8rem;padding:0.35rem 0.9rem;cursor:pointer;color:var(--habita-accent);font-weight:700;transition:all 0.2s ease;background-color:rgba(74,144,226,0.18);border-color:var(--habita-accent)}
+[data-look="s32"]{border:1px solid var(--habita-border);border-radius:999px;background:var(--habita-chip);font-size:0.8rem;padding:0.35rem 0.9rem;cursor:pointer;color:var(--habita-muted);font-weight:600;transition:all 0.2s ease;background-color:var(--habita-chip);border-color:var(--habita-border)}
+[data-look="s33"]{display:flex;align-items:center;gap:0.4rem;margin-left:0.25rem}
+[data-look="s34"]{border:1px solid var(--habita-border);border-radius:999px;background:var(--habita-card);color:var(--habita-text);font-size:0.8rem;padding:0.35rem 0.6rem;outline:none}
+[data-look="s35"]{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr))}
+[data-look="s36"]{text-align:center;padding:1.2rem 0;color:var(--habita-muted);grid-column:1 / -1;font-size:0.85rem}
+[data-look="s37"]{display:flex;justify-content:space-around;align-items:center;height:60px;border-top:1px solid var(--habita-border);background:rgba(74,144,226,0.08);position:sticky;bottom:0}
+[data-look="s38"]{color:var(--habita-muted);text-decoration:none;font-weight:600}
+[data-look="s39"]{color:var(--habita-accent);text-decoration:none;font-weight:600}
+body *{cursor:default!important}button,input,select,textarea,a{pointer-events:none}*{scrollbar-width:thin}</style><body><div data-look="s0"><header data-look="s1"><h2 data-look="s2"><a inert data-look="s3" data-discover="true">Habita</a></h2><a inert data-look="s4" aria-label="Open chat" data-discover="true"><span role="img" aria-label="chat">💬</span></a></header><div data-look="s5">Tasks open: 1 ・ Unpaid bills: 0</div><div data-look="s6"><div data-look="s7"><div data-look="s8"><h2 data-look="s9">Bills &amp; Expenses</h2><button inert data-look="s10" title="Add Bill">✕</button></div><div data-look="s11"><div data-look="s12"><span data-look="s13">Total Bills</span><span data-look="s14">0</span></div><div data-look="s12"><span data-look="s13">Unpaid</span><span data-look="s14">0</span></div><div data-look="s12"><span data-look="s13">You Owe</span><span data-look="s14">$0.00</span></div><div data-look="s12"><span data-look="s13">Total Amount</span><span data-look="s14">$0.00</span></div></div><form data-look="s15"><input inert data-look="s16" type="text" placeholder="Bill Title" required="" value=""/><input inert data-look="s16" type="number" step="0.01" placeholder="Amount" required="" value=""/><input inert data-look="s16" type="date" required="" value=""/><div data-look="s17"><p data-look="s18">Bill Type</p><div data-look="s19"><button inert type="button" data-look="s20">General Bill</button><button inert type="button" data-look="s21">Personal Bill</button></div><p data-look="s18">Split Between</p><div data-look="s22"><p data-look="s23">Payer</p><button inert type="button" data-look="s24">Alex</button><button inert type="button" data-look="s25">Sam</button><button inert type="button" data-look="s25">Mia</button></div></div><textarea inert data-look="s26" placeholder="Description (optional)"></textarea><div data-look="s27"><button inert type="button" data-look="s28">Cancel</button><button inert type="submit" data-look="s29" disabled="">Add Bill</button></div></form><div data-look="s30"><button inert data-look="s31">All</button><button inert data-look="s32">Unpaid</button><button inert data-look="s32">Paid</button><button inert data-look="s32">General Bill</button><button inert data-look="s32">Personal Bill</button></div><div data-look="s33"><input inert type="date" placeholder="Filter by date" aria-label="Filter by date" data-look="s34" value=""/></div><div data-look="s35"><p data-look="s36">No bills in this view.</p></div></div></div><nav data-look="s37"><a inert data-look="s38" data-discover="true">Home</a><a inert data-look="s38" data-discover="true">Tasks</a><a inert data-look="s39" data-discover="true">Bills</a><a inert data-look="s38" data-discover="true">Calendar</a><a inert data-look="s38" data-discover="true">Profile</a></nav></div></body></html>

@@ -36,10 +36,21 @@
 .fluke i{display:none;position:absolute;border:2px solid var(--lime);box-shadow:0 0 0 1px var(--ink)}
 .whale[data-step="1"] i,.whale[data-step="2"] i:first-of-type{display:block}
 .whale .caption{font:400 15px/1.4 var(--sans);margin:10px auto;max-width:35ch}
-.phone{max-width:310px!important;transform:rotate(1deg)}
+.phone{max-width:348px!important}
 .phone::before{background:#c4a6dfbb}
-.phone-body{margin:14px auto;border:7px solid var(--ink);border-radius:19px;overflow:hidden;width:146px;background:white}
-.phone-body img{display:block;width:100%;height:286px;object-fit:contain}
+.phone-body{margin:14px auto;border:6px solid var(--ink);border-radius:22px;overflow:hidden;width:min(100%,255px);aspect-ratio: .57;background:white}
+.phone-body iframe{display:block;border:0;width:460px;max-width:none;height:805px;transform-origin:0 0}
+.phone .expand-app{padding:8px 12px;text-decoration:underline;text-underline-offset:3px;font:500 15px var(--sans)}
+#habita-view{margin:auto;padding:10px 14px 14px;border:0;background:var(--sheet);color:var(--ink);width:min(96vw,498px);max-width:96vw;max-height:96dvh;font:500 16px var(--sans);text-align:center}
+#habita-view::backdrop{background:#281a37b8}
+html:has(#habita-view[open]){overflow:hidden}
+#habita-view .phone-body{width:100%;height:min(70dvh,830px);margin:4px auto;border:2px solid var(--ink);border-radius:14px}
+.app-bar{display:flex;align-items:center;justify-content:space-between}
+.app-bar strong{font:500 23px var(--serif)}
+.app-bar button{border:none;background:var(--pink);font-size:24px;width:40px;height:40px;border-radius:50%;color:inherit}
+#habita-view button{cursor:pointer}
+#habita-view .choices button[aria-pressed=false]{background:transparent;color:inherit}
+#habita-view small{display:block;margin-top:8px}
 .sleeve{width:100%;max-width:320px}
 .sleeve .vinyl{width:94%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#fff0,#fff3 13%,#fff0 22%,#fff0 46%,#fff3 60%,#fff0 74%),repeating-radial-gradient(#231a2e 0 2px,#41374a 3px 4px);box-shadow:4px 9px 12px #24153240;margin:auto}
 .vinyl span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);border-radius:50%;width:58%;aspect-ratio:1;font:500 14px var(--sans)}
