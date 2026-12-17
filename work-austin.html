@@ -3,7 +3,7 @@
 <title>Turning capacity data into action. Work, M, moi</title><meta name="description" content="Case study: AUSTIN at RBC Capital Markets."><meta name="theme-color" content="#faf5ee">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://meiivis.github.io/work-austin.html"><meta property="og:type" content="website"><meta property="og:site_name" content="M, moi"><meta property="og:title" content="Turning capacity data into action. Work, M, moi"><meta property="og:description" content="Case study: AUSTIN at RBC Capital Markets."><meta property="og:url" content="https://meiivis.github.io/work-austin.html"><meta property="og:image" content="https://meiivis.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="M, moi: cut-out letters on cream paper, a personal alphabet by Mavis Meixuan Liu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://meiivis.github.io/og.jpg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Fraunces-normal-300_800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="folio.css?v=1"></head>
 <body class="is-case"><a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><a class="logo" href="index.html" aria-label="M, moi, home">M, moi<span aria-hidden="true">✳</span></a>
 <nav class="topnav" aria-label="Main"><a href="work.html">Work</a><a href="research.html">Research</a><a href="photography.html">Photography</a><a href="projects.html">Builds</a><a href="cv.html">CV</a><a href="cv.html#contact">Contact</a></nav><p class="issue">Vol. 01, winter 2026</p></header>
@@ -47,7 +47,7 @@
 </g></svg>
 <figcaption><span class="fign">Figure 1.</span> AUSTIN, as described in my project notes: from capacity data to application-specific reports. Drawn for this site; component names follow the write-up, not internal system names.</figcaption></figure></section>
 <section id="s3"><h2><span class="sn">3</span>Decisions</h2>
-<div class="decision"><h3>Select on behaviour over time, not a snapshot.</h3><p>SQLModel-based selection logic uses CPU, memory and operational criteria across rolling utilization windows.</p></div>
+<div class="decision"><h3>Select on behaviour over time, not a snapshot.</h3><p>I looked for six consecutive periods of low CPU and memory use. One busy period interrupts the streak.</p><div class="periods" hidden><strong>Try a sample server</strong><p>Tap any period to switch between low and active usage.</p><div class="choices"><button aria-pressed="true" aria-label="Period 1, low usage">1</button><button aria-pressed="true" aria-label="Period 2, low usage">2</button><button aria-pressed="true" aria-label="Period 3, low usage">3</button><button aria-pressed="true" aria-label="Period 4, low usage">4</button><button aria-pressed="true" aria-label="Period 5, low usage">5</button><button aria-pressed="true" aria-label="Period 6, low usage">6</button></div><output>6 consecutive low periods · Review candidate</output><small>Illustrative data. Operational exclusions still apply.</small></div></div>
 <div class="decision"><h3>Leave out what nobody can act on.</h3><p>Disaster recovery and other non-actionable assets are excluded, so every candidate in a report is one a custodian could do something about.</p></div>
 <div class="decision"><h3>One question, one tool.</h3><p>Three MCP tools, for idle, underutilized and overutilized servers, each returning structured results with Grafana drill-down links.</p></div>
 <div class="decision"><h3>Reuse, then deliver.</h3><p>Reusable backend services, with the selection logic connected to the team’s notification framework for application-specific reports in production.</p></div></section>
@@ -61,4 +61,4 @@
 <p class="foot-contact"><a href="mailto:liumeixuan@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/mavisliuisme/" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
 <p class="foot-year"><span lang="zh">刘美萱</span> 2026 <a class="secret" href="and.html" title="There is always an and" aria-label="&amp;, the secret 27th letter">&amp;</a></p></div>
 </footer>
-<script src="site.js" defer></script></body></html>
+<script src="site.js" defer></script><script defer src="folio.js?v=1"></script></body></html>
