@@ -108,23 +108,74 @@
  const samples=[...deck.querySelectorAll('.sample')];
  const links=[...document.querySelectorAll('.build-index a')];
  const caption=deck.querySelector('[aria-live]');
- let current=0;
+ const open=deck.querySelector('.print-open');
+ const controls=deck.querySelectorAll('.print-controls button');
+ const count=deck.querySelector('.print-page');
+ let current=-1;
  function show(i){
+  if(i===current)return;
+  if(i<0||i>=links.length)return;
   current=i;
   samples.forEach((sample,k)=>sample.dataset.slot=(k-i+samples.length)%samples.length);
   links.forEach((link,k)=>link.classList.toggle('on-top',k===i));
-  caption.textContent=['Glacier Bay · NPS','Roommate dashboard','Genre classification','Homepage · Glowing'][i];
+  caption.textContent=links[i].querySelector('.build-name').textContent;
+  if(open){
+   open.href=links[i].hash;
+   count.textContent=(i+1)+'/'+links.length;
+   open.setAttribute('aria-label','Open '+caption.textContent);
+  }
  }
  links.forEach((link,i)=>{
-  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});
+  link.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')show(i)});
+  link.addEventListener('click',()=>show(i));
   link.addEventListener('focus',()=>show(i));
  });
  const photo=deck.querySelector('.sample-map img');
  function unavailable(){photo.hidden=true;photo.parentElement.classList.add('no-photo');}
  photo.addEventListener('error',unavailable);
  if(photo.complete&&!photo.naturalWidth)unavailable();
- deck.querySelector('button').onclick=()=>show((current+1)%samples.length);
+ const step=delta=>show((current+delta+samples.length)%samples.length);
+ if(open){
+  controls[0].onclick=()=>step(-1);
+  controls[1].onclick=()=>step(1);
+  deck.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    step(e.key==='ArrowLeft'?-1:1);
+   }
+  });
+  let origin=null,swiped=false;
+  open.addEventListener('pointerdown',e=>{
+   swiped=false;
+   origin=e.isPrimary&&e.pointerType==='touch'?e:null;
+  });
+  open.addEventListener('pointercancel',()=>{origin=null});
+  open.addEventListener('pointerup',e=>{
+   if(!origin||origin.pointerId!==e.pointerId)return;
+   const dx=e.clientX-origin.clientX,dy=e.clientY-origin.clientY;
+   origin=null;
+   if(Math.abs(dx)>Math.max(36,1.5*Math.abs(dy))){
+    swiped=true;
+    step(dx<0?1:-1);
+   }
+  });
+  open.addEventListener('click',e=>{if(swiped&&e.detail)e.preventDefault();swiped=false});
+ }else deck.querySelector('button').onclick=()=>step(1);
+ function fromHash(){
+  const i=links.findIndex(link=>link.hash===location.hash);
+  if(i>=0)show(i);
+ }
  show(0);
+ fromHash();
+ window.addEventListener('hashchange',fromHash);
+ document.querySelectorAll('.build-turn a[href="#builds"]').forEach(back=>{
+  back.addEventListener('click',()=>{
+   const section=back.closest('section');
+   show(links.findIndex(link=>link.hash==='#'+section.id));
+   if(open)open.focus({preventScroll:true});
+  });
+ });
  deck.hidden=false;
  const room=deck.querySelector('.sample-room');
  const fit=()=>room.style.setProperty('--zoom',room.clientWidth/400);
