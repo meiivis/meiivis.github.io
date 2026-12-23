@@ -98,3 +98,27 @@ textarea.lines{display:block;width:100%;font:italic 19px/27px var(--serif);color
 @media(max-width:850px){
  .build-turn{font-size:14px}
 }
+
+.build-prints{position:relative;width:min(100%,485px);container-type:inline-size;margin-top:30px}
+.print-fan{position:relative;height:44cqw;pointer-events:none}
+.build-prints button{position:absolute;inset:0;width:100%;height:100%;border:none;background:transparent;cursor:pointer;z-index:5}
+.build-prints p{display:flex;align-items:center;justify-content:space-between;font:500 13px/1.3 var(--mono);padding:10px 1%;gap:8px;margin:0}
+.turn-print{font:500 15px var(--sans);text-decoration:underline;text-underline-offset:4px}
+.build-prints:has(button:hover) .turn-print{color:var(--berry-text)}
+.sample{position:absolute;left:50%;top:50%;width:49%;padding:1.7cqw;background:var(--sheet);box-shadow:1px 3px 9px #26163542;font:500 2.7cqw/1.2 var(--mono);text-align:center}
+.sample img{width:100%;height:25cqw;object-fit:cover;margin:0 0 1.6cqw}
+.sample-map .tape{width:7cqw;height:7cqw}
+.sample-map.no-photo{background:var(--grain),var(--mint);padding-block:8cqw}
+.sample-site{width:45%}
+.sample-room{width:43%;height:35cqw;overflow:hidden;padding:0;border:1.4cqw solid white;background:white}
+.sample-room iframe{width:400px;max-width:none;height:345px;transform-origin:top left;transform:scale(var(--zoom,.42));border:0}
+.sample-lp{width:38%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff0,#fff3 13%,#fff0 22%,#fff0 46%,#fff3 60%,#fff0 74%),repeating-radial-gradient(#231a2e 0 2px,#41374a 3px 4px)}
+.sample-lp span{display:grid;place-content:center;border-radius:50%;width:58%;aspect-ratio:1;background:var(--pink);font:500 2.4cqw/1.2 var(--sans)}
+.sample-lp b{font:600 4.5cqw var(--serif)}
+.sample[data-slot="0"]{z-index:4;transform:translate(-50%,-44%) rotate(-4deg)}
+.sample[data-slot="1"]{z-index:3;transform:translate(9%,-57%) rotate(11deg) scale(.79)}
+.sample[data-slot="2"]{z-index:2;transform:translate(-109%,-53%) rotate(-13deg) scale(.79)}
+.sample[data-slot="3"]{z-index:1;transform:translate(-63%,-63%) rotate(6deg) scale(.87)}
+.build-index a.on-top .lword{font-style:italic}
+@media(prefers-reduced-motion:no-preference){.sample{transition:transform .4s var(--ease)}}
+@media(max-width:850px){.build-prints{margin:20px auto 0}.build-prints p{font-size:11px}.turn-print{font-size:14px}.is-projects .proj-open{gap:14px}}

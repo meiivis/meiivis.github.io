@@ -100,3 +100,34 @@
   };
  }
 })();
+
+/* The same project samples, loose on the cover. */
+(()=>{
+ const deck=document.querySelector('.build-prints');
+ if(!deck)return;
+ const samples=[...deck.querySelectorAll('.sample')];
+ const links=[...document.querySelectorAll('.build-index a')];
+ const caption=deck.querySelector('[aria-live]');
+ let current=0;
+ function show(i){
+  current=i;
+  samples.forEach((sample,k)=>sample.dataset.slot=(k-i+samples.length)%samples.length);
+  links.forEach((link,k)=>link.classList.toggle('on-top',k===i));
+  caption.textContent=links[i].querySelector('.lword').textContent;
+ }
+ links.forEach((link,i)=>{
+  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});
+  link.addEventListener('focus',()=>show(i));
+ });
+ const photo=deck.querySelector('.sample-map img');
+ function unavailable(){photo.hidden=true;photo.parentElement.classList.add('no-photo');photo.nextElementSibling.textContent='Glacier Bay · Field notes'}
+ photo.addEventListener('error',unavailable);
+ if(photo.complete&&!photo.naturalWidth)unavailable();
+ deck.querySelector('button').onclick=()=>show((current+1)%samples.length);
+ show(0);
+ deck.hidden=false;
+ const room=deck.querySelector('.sample-room');
+ const fit=()=>room.style.setProperty('--zoom',room.clientWidth/400);
+ fit();
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(room);
+})();
