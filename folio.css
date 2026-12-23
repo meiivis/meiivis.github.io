@@ -121,4 +121,13 @@ textarea.lines{display:block;width:100%;font:italic 19px/27px var(--serif);color
  .build-name{font-size:clamp(19px,5.4vw,24px)}
  .build-index .folio{font-size:12px}
 }
-.print-info button::after{content:"";position:absolute;inset:0;z-index:3}
+.print-info>button::after{content:"";position:absolute;inset:0;z-index:3}
+
+.print-open{color:var(--ink);text-decoration:none;font:500 clamp(14px,1.3vw,18px)/1.15 var(--serif);padding:9px 0;touch-action:pan-y pinch-zoom}
+.print-open::after{content:"";position:absolute;inset:0;z-index:3}
+.print-open:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.print-controls{display:flex;align-items:center;position:relative;z-index:4}
+.print-controls button{width:44px;height:44px;font:500 22px/1 var(--sans);padding:0}
+.print-controls button:is(:hover,:focus-visible){background:var(--butter);text-decoration:none}
+.print-page{white-space:nowrap;font:400 12px var(--mono)}
+@media(max-width:400px){.print-page{display:none}}
