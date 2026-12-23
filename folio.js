@@ -101,7 +101,7 @@
  }
 })();
 
-/* The same project samples, loose on the cover. */
+/* One print per project in the Builds index. */
 (()=>{
  const deck=document.querySelector('.build-prints');
  if(!deck)return;
@@ -113,14 +113,14 @@
   current=i;
   samples.forEach((sample,k)=>sample.dataset.slot=(k-i+samples.length)%samples.length);
   links.forEach((link,k)=>link.classList.toggle('on-top',k===i));
-  caption.textContent=links[i].querySelector('.lword').textContent;
+  caption.textContent=['Glacier Bay · NPS','Roommate dashboard','Genre classification','Homepage · Glowing'][i];
  }
  links.forEach((link,i)=>{
   link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});
   link.addEventListener('focus',()=>show(i));
  });
  const photo=deck.querySelector('.sample-map img');
- function unavailable(){photo.hidden=true;photo.parentElement.classList.add('no-photo');photo.nextElementSibling.textContent='Glacier Bay · Field notes'}
+ function unavailable(){photo.hidden=true;photo.parentElement.classList.add('no-photo');}
  photo.addEventListener('error',unavailable);
  if(photo.complete&&!photo.naturalWidth)unavailable();
  deck.querySelector('button').onclick=()=>show((current+1)%samples.length);
