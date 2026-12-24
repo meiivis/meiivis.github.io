@@ -3,7 +3,7 @@
 <title>Reproducing and evaluating computer vision research. M, moi</title><meta name="description" content="Research note: reproducing the LUWA ResNet-50 baseline."><meta name="theme-color" content="#faf5ee">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://meiivis.github.io/research-luwa.html"><meta property="og:type" content="website"><meta property="og:site_name" content="M, moi"><meta property="og:title" content="Reproducing and evaluating computer vision research. M, moi"><meta property="og:description" content="Research note: reproducing the LUWA ResNet-50 baseline."><meta property="og:url" content="https://meiivis.github.io/research-luwa.html"><meta property="og:image" content="https://meiivis.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="M, moi: cut-out letters on cream paper, a personal alphabet by Mavis Meixuan Liu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://meiivis.github.io/og.jpg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Fraunces-normal-300_800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="folio.css?v=1"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="folio.css?v=notes4"></head>
 <body class="is-longread"><a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><a class="logo" href="index.html" aria-label="M, moi, home">M, moi<span aria-hidden="true">✳</span></a>
 <nav class="topnav" aria-label="Main"><a href="work.html">Work</a><a href="research.html">Research</a><a href="photography.html">Photography</a><a href="projects.html">Builds</a><a href="cv.html">CV</a><a href="cv.html#contact">Contact</a></nav><p class="issue">Vol. 01, winter 2026</p></header>
@@ -15,6 +15,16 @@
 <div class="lr-body">
 <section class="abstract" aria-label="Summary"><h2>Summary</h2><p>I reproduced the LUWA ResNet-50 material-classification baseline and reached 38.19% test accuracy, compared with the published 38.57%. I also ran pretrained GARF inference on 3D point clouds using PyTorch and NYU HPC, and visualized the predicted assemblies.</p></section>
 <section id="q"><h2><span class="sn">1</span>The LUWA baseline</h2><p>I used the published ResNet-50 experiment as a starting point. My goal was to reproduce its material classification accuracy from the released data and code.</p></section>
+<figure id="textures" class="proof wear-test" hidden>
+<figcaption>Two tools, two woods</figcaption>
+<p>Both tools were used on wood. Which one worked on spruce?</p>
+<div class="wear-pair">
+<button type="button" aria-pressed="false"><span></span>A · Region 1</button>
+<button type="button" aria-pressed="false"><span></span>B · Region 5</button>
+</div>
+<p class="wear-answer" aria-live="polite">Choose a 20× texture to reveal both labels.</p>
+<small>Two crops from <a href="https://ai4ce.github.io/LUWA/">Zhang et al., LUWA (2024)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. These are dataset labels, not model predictions.</small>
+</figure>
 <section id="m"><h2><span class="sn">2</span>Method</h2><p>LUWA is a dataset of microscopic images for lithic use-wear analysis <a class="cite" href="#r1">[1]</a>. I trained and evaluated the ResNet-50 material-classification baseline and compared its test accuracy with the published number. Separately, I ran pretrained GARF <a class="cite" href="#r2">[2]</a> inference on 3D point clouds on NYU HPC.</p>
 </section>
 <section id="e"><h2><span class="sn">3</span>Experiments</h2><h3>3.1 ResNet-50 baseline on LUWA</h3>
@@ -31,7 +41,7 @@
 <table class="tbl"><caption><span class="fign">Table 1.</span> Baseline comparison.</caption><thead><tr><th scope="col">Run</th><th scope="col" class="num">Test accuracy</th></tr></thead>
 <tbody><tr><th scope="row">Published</th><td class="num">38.57%</td></tr><tr><th scope="row">My reproduction</th><td class="num">38.19%</td></tr><tr><th scope="row">Difference</th><td class="num">−0.38 pp</td></tr></tbody></table>
 <h3>3.2 Pretrained GARF inference on 3D point clouds</h3>
-<p>I ran pretrained GARF inference on 3D point clouds with PyTorch on NYU HPC and visualized the predicted assemblies.</p><figure class="proof cloud" hidden><figcaption>GARF · FantasticBreaks 01047</figcaption><canvas width="640" height="420" tabindex="0" aria-label="Two fragments in 3D. Drag or use the arrow keys to rotate."></canvas><div class="choices"><button type="button" aria-pressed="true">Input</button><button type="button" aria-pressed="false">Model</button><button type="button" aria-pressed="false">Reference</button></div><small>Drag to rotate · <button class="reset-view">Reset view</button></small></figure><p>Here are two fragments from sample 01047. Switch between the model’s prediction and the reference to compare the fit from the same angle. The input is scaled separately. The viewer shows every other point from my run.</p></section>
+<p>I ran pretrained GARF inference on 3D point clouds with PyTorch on NYU HPC and visualized the predicted assemblies.</p><figure class="proof cloud" hidden><figcaption>GARF · FantasticBreaks 01047</figcaption><canvas width="640" height="420" tabindex="0" aria-label="Two fragments in 3D. Drag or use the arrow keys to rotate."></canvas><label class="motion-line">Assembly preview <input type="range" min="0" max="100" value="0" aria-label="Interpolate input to GARF prediction"></label><small>Interpolated motion from input to prediction.</small><div class="choices"><button type="button" aria-pressed="true">Input</button><button type="button" aria-pressed="false">Model</button><button type="button" aria-pressed="false">Reference</button></div><small>Drag to rotate · <button class="reset-view">Reset view</button></small></figure><p>Here are two fragments from sample 01047. Switch between the model’s prediction and the reference to compare the fit from the same angle. The input is scaled separately. The viewer shows every other point from my run.</p></section>
 <section id="f"><h2><span class="sn">4</span>Findings</h2><p>The reproduced baseline landed 0.38 percentage points below the published figure.</p></section>
 <section id="refs" class="refs"><h2>References</h2><ol><li id="r1">J. Zhang et al. “LUWA Dataset: Learning Lithic Use-Wear Analysis on Microscopic Images.” <i>CVPR</i>, 2024.</li>
 <li id="r2">S. Li et al. “GARF: Learning Generalizable 3D Reassembly for Real-World Fractures.” <i>ICCV</i>, 2025.</li></ol></section>
@@ -41,4 +51,4 @@
 <p class="foot-contact"><a href="mailto:liumeixuan@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/mavisliuisme/" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
 <p class="foot-year"><span lang="zh">刘美萱</span> 2026 <a class="secret" href="and.html" title="There is always an and" aria-label="&amp;, the secret 27th letter">&amp;</a></p></div>
 </footer>
-<script src="site.js" defer></script><script defer src="cloud.js"></script><script defer src="folio.js?v=1"></script></body></html>
+<script src="site.js" defer></script><script defer src="cloud.js"></script><script defer src="folio.js?v=notes4"></script></body></html>

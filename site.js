@@ -116,6 +116,7 @@ if(!calm())d.querySelectorAll('.insert, .case .sheet, .tabline, .namecard').forE
   ['Research','AI4CE Lab','LUWA stone tools and GARF 3D assembly','research-luwa.html','computer vision pytorch resnet hpc point clouds'],
   ['Photos','A Familiar Face','Portraits of Sihan, my roommate','photography-sihan.html'],
   ['CV','Mavis Liu','Education, experience and skills','cv.html#cv-h','resume résumé meixuan 刘美萱'],
+  ['CV','Now','Three notes from December 2026','index.html#now','lately'],
   ['CV','About me','Meixuan, Mavis and 刘美萱','cv.html#about','studio art nyu'],
   ['CV','Get in touch','Email and LinkedIn','cv.html#contact','contact'],
   ['Work','Deloitte','Automating checks for an SAP migration','work.html#deloitte','power query excel vba python internship'],
@@ -195,4 +196,45 @@ if(!calm())d.querySelectorAll('.insert, .case .sheet, .tabline, .namecard').forE
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing&&!document.querySelector('dialog[open]')&&
     !e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();show()}
  });
+})();
+
+/* N opens the dated notes from the alphabet or a shared link. */
+(()=>{
+ const note=document.querySelector('#now');
+ for(const chip of document.querySelectorAll('.foot-alpha li[aria-hidden]')){
+  if(chip.textContent.trim()!=='N')continue;
+  const a=document.createElement('a');
+  a.className='chip live';
+  a.style.cssText=chip.style.cssText;
+  a.href=note?'#now':'index.html#now';
+  a.innerHTML='<span>N</span><span class="vh">, Now</span>';
+  chip.removeAttribute('aria-hidden');
+  chip.removeAttribute('class');
+  chip.removeAttribute('style');
+  chip.replaceChildren(a);
+ }
+ if(!note)return;
+ const cards=[...note.querySelectorAll('article')];
+ let n=0;
+ function show(){
+  if(location.hash==='#now'&&!note.open)note.showModal();
+  else if(location.hash!=='#now'&&note.open)note.close();
+ }
+ note.querySelector('footer button').onclick=()=>{
+  n=(n+1)%cards.length;
+  cards.forEach((el,i)=>el.hidden=i!==n);
+  note.querySelector('footer span').textContent='0'+(n+1)+' / 03';
+ };
+ note.querySelector('header button').onclick=()=>note.close();
+ note.onclose=()=>{if(location.hash==='#now')history.replaceState(null,'',location.pathname+location.search)};
+ document.querySelectorAll('a[href="#now"]').forEach(a=>{
+  a.setAttribute('aria-haspopup','dialog');
+  a.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+   e.preventDefault();
+   history.replaceState(null,'','#now');show();
+  });
+ });
+ addEventListener('hashchange',show);
+ show();
 })();

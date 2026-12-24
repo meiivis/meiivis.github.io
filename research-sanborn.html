@@ -38,6 +38,11 @@ html:has(#loupe[open]){overflow:hidden}
 #detail{display:block;max-width:none;max-height:none;flex:none;margin:auto;height:auto;cursor:zoom-in}
 #detail[data-enlarged]{cursor:grab}
 #detail:active{cursor:grabbing}
+#detail.inspecting{touch-action:none;cursor:crosshair}
+#lens{position:fixed;z-index:2;width:clamp(124px,24vw,222px);aspect-ratio:1;border:5px double var(--ink);border-radius:50%;background:var(--paper) no-repeat;box-shadow:0 5px 16px #26163555;pointer-events:none}
+.tools{flex-wrap:wrap}
+.glass-label{display:flex;align-items:center;gap:5px;min-height:42px;cursor:pointer;padding:0 6px}
+#glass{accent-color:var(--green);width:18px;height:18px}
 .project-credit{margin-top:22px;padding:12px 18px;border-left:4px solid var(--green);background:var(--mint);font:400 15px/1.5 var(--sans)}
 .project-credit strong{display:block;font:500 clamp(18px,1.55vw,22px)/1.3 var(--serif);margin-bottom:6px}
 .lr-head .byline{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px 22px;margin-top:18px}
@@ -62,7 +67,7 @@ html:has(#loupe[open]){overflow:hidden}
 <div class="proofs"><div>1886 · Vol. 1<strong>5,728 × 8,268</strong>pixels</div><div>1887 · Vol. 2<strong>5,767 × 8,267</strong>pixels</div></div>
 </section>
 <section id="atlas"><h2><span class="sn">3</span>Explore Brooklyn, 1886–87</h2>
-<p>Open either of the two sheets I checked and zoom in on a street.</p>
+<p>Open either sheet I checked. Turn on the 3× lens and move it over a street name or a building label.</p>
 <figure class="atlas-book">
 <div class="atlas-bar"><button type="button" id="prev" aria-label="Previous spread">←</button><label>Brooklyn <select id="spread" aria-label="Image numbers"></select></label><button type="button" id="next" aria-label="Next spread">→</button></div>
 <div id="leaves" aria-live="polite"></div>
@@ -70,8 +75,8 @@ html:has(#loupe[open]){overflow:hidden}
 </figure>
 <dialog id="loupe" aria-labelledby="scan-title">
 <div class="tools"><strong id="scan-title"></strong><button id="close-map" aria-label="Close map">×</button></div>
-<div id="pane" tabindex="0" role="region" aria-label="Map preview, scroll to pan"><img id="detail" alt=""></div>
-<div class="tools"><button id="smaller" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map to window">Fit</button><button id="larger" aria-label="Zoom in">+</button><a id="original" href="https://www.loc.gov/">Original scan ↗</a></div>
+<div id="lens" hidden aria-hidden="true"></div><div id="pane" tabindex="0" role="region" aria-label="Map preview, scroll to pan"><img id="detail" alt=""></div>
+<div class="tools"><button id="smaller" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map to window">Fit</button><button id="larger" aria-label="Zoom in">+</button><label class="glass-label"><input type="checkbox" id="glass">3× lens</label><a id="original" href="https://www.loc.gov/">Original scan ↗</a></div>
 </dialog>
 <p>Try <button id="pair">images 12 and 13</button>. They’re two halves of one printed plate. That’s why my guide pairs the atlas ID with the scan number, so a teammate can find the same image.</p></section>
 </div></div><nav class="next-file" aria-label="Next note"><a href="research-luwa.html"><span>Next file</span> Reading wear on stone tools</a></nav></article></main>
@@ -82,6 +87,36 @@ menu.add(new Option('My two samples',-2));
 menu.add(new Option('Vol. 1 · Index',0));
 for(let i=2;i<ids.length;i+=2)menu.add(new Option('Vol. 1 · Images '+i+'–'+(i+1),i));
 const get=id=>document.getElementById(id),box=get('loupe'),pane=get('pane'),detail=get('detail');
+const glass=get('glass'),lens=get('lens');
+function inspect(x,y){
+ const r=detail.getBoundingClientRect(),area=pane.getBoundingClientRect();
+ if(!r.width||!glass.checked)return;
+ x=Math.max(r.left,Math.min(r.right,x));y=Math.max(r.top,Math.min(r.bottom,y));
+ lens.hidden=false;
+ const w=lens.clientWidth/2,h=lens.offsetWidth/2;
+ lens.style.left=Math.max(area.left,Math.min(area.right-h*2,x-h))+'px';
+ lens.style.top=Math.max(area.top,Math.min(area.bottom-h*2,y-h))+'px';
+ lens.style.backgroundImage='url("'+detail.src+'")';
+ lens.style.backgroundSize=r.width*3+'px '+r.height*3+'px';
+ lens.style.backgroundPosition=(w-(x-r.left)*3)+'px '+(w-(y-r.top)*3)+'px';
+}
+function centerLens(){
+ const r=pane.getBoundingClientRect();
+ inspect(r.left+r.width/2,r.top+r.height/2);
+}
+glass.onchange=()=>{
+ lens.hidden=!glass.checked;
+ detail.classList.toggle('inspecting',glass.checked);
+ if(glass.checked)centerLens();
+};
+pane.addEventListener('scroll',centerLens);
+box.addEventListener('close',()=>{glass.checked=false;glass.onchange()});
+detail.addEventListener('pointermove',e=>inspect(e.clientX,e.clientY));
+detail.addEventListener('pointerdown',e=>{
+ if(!glass.checked)return;
+ detail.setPointerCapture(e.pointerId);
+ inspect(e.clientX,e.clientY);
+});
 let zoom=1;
 function resize(z){
  const x=(pane.scrollLeft+pane.clientWidth/2)/pane.scrollWidth,y=(pane.scrollTop+pane.clientHeight/2)/pane.scrollHeight;
@@ -89,7 +124,7 @@ function resize(z){
  detail.style.width=Math.floor(Math.min(pane.clientWidth,pane.clientHeight*detail.naturalWidth/detail.naturalHeight)*zoom)+'px';
  detail.toggleAttribute('data-enlarged',zoom>1);
  get('larger').disabled=zoom>=8;get('smaller').disabled=zoom<=1;
- pane.scrollLeft=x*pane.scrollWidth-pane.clientWidth/2;pane.scrollTop=y*pane.scrollHeight-pane.clientHeight/2;
+ pane.scrollLeft=x*pane.scrollWidth-pane.clientWidth/2;pane.scrollTop=y*pane.scrollHeight-pane.clientHeight/2;centerLens();
 }
 get('close-map').onclick=()=>box.close();
 get('larger').onclick=()=>resize(zoom*2);
@@ -99,16 +134,16 @@ window.addEventListener('resize',()=>{if(box.open&&detail.naturalWidth)resize(zo
 let drag;
 detail.draggable=false;
 detail.onpointerdown=e=>{
- if(e.pointerType==='touch'||e.button!==0)return;
+ if(glass.checked||e.pointerType==='touch'||e.button!==0)return;
  drag=[e.clientX,e.clientY,pane.scrollLeft,pane.scrollTop];
  detail.setPointerCapture(e.pointerId);
 };
 detail.onpointermove=e=>{
- if(!drag)return;
+ if(glass.checked||!drag)return;
  pane.scrollLeft=drag[2]+drag[0]-e.clientX;pane.scrollTop=drag[3]+drag[1]-e.clientY;
 };
 detail.onlostpointercapture=()=>{drag=null};
-detail.onclick=()=>{if(zoom===1)resize(2)};
+detail.onclick=()=>{if(!glass.checked&&zoom===1)resize(2)};
 function openMap(year,vol){
  get('scan-title').textContent='Brooklyn, '+year+' · Vol. '+vol;
  get('original').href='https://www.loc.gov/resource/g3804bm.g3804bm_g05791'+year+'0'+vol+'/seq-4/';
