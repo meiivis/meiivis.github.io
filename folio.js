@@ -182,3 +182,27 @@
  fit();
  if(window.ResizeObserver)new ResizeObserver(fit).observe(room);
 })();
+
+/* Group 23 appendix. Rows are [false positive %, false negative %]
+   for comments mentioning Black identity, at cutoffs 0.3 through 0.7. */
+(()=>{
+ const cutoff=document.querySelector('#cutoff');
+ if(!cutoff)return;
+ const sheet=cutoff.closest('figure');
+ const fourth=[[29.34,13.23],[13.37,30.35],[5.19,53.31],[0.6,73.54],[0.2,87.55]];
+ const eighth=[[43.71,6.61],[21.96,19.46],[10.98,39.3],[2.79,63.04],[0.2,80.93]];
+ const rows=sheet.querySelectorAll('.audit-row');
+ function update(){
+  const i=Math.round(cutoff.valueAsNumber*10)-3;
+  sheet.querySelector('output').textContent=cutoff.valueAsNumber.toFixed(1);
+  rows.forEach((row,k)=>{
+   const rate=(k%2?eighth:fourth)[i][Math.floor(k/2)].toFixed(2)+'%';
+   row.querySelector('b').style.width=rate;
+   row.lastElementChild.textContent=rate;
+  });
+ }
+ sheet.querySelector('.audit-slider').hidden=false;
+ cutoff.addEventListener('input',update);
+ window.addEventListener('pageshow',update);
+ update();
+})();

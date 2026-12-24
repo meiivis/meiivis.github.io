@@ -131,3 +131,23 @@ textarea.lines{display:block;width:100%;font:italic 19px/27px var(--serif);color
 .print-controls button:is(:hover,:focus-visible){background:var(--butter);text-decoration:none}
 .print-page{white-space:nowrap;font:400 12px var(--mono)}
 @media(max-width:400px){.print-page{display:none}}
+
+/* Jigsaw audit, Group 23 */
+.sample-audit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;background:var(--grain),var(--pinkpale);font:500 3.5cqw var(--mono)}
+.sample-audit strong{font:600 10cqw var(--serif);letter-spacing:-.04em}
+.sample-audit em{font:italic 400 6cqw var(--serif)}
+.sample-audit small{font:400 3.8cqw var(--sans)}
+.audit-sheet{padding:clamp(15px,1.6vw,26px);text-align:left}
+.audit-sheet::before{background:#c4a6dfcd}
+.audit-sheet small{display:block;font:400 14px/1.35 var(--sans);color:var(--muted)}
+.audit-slider{margin:18px 0 10px}
+.audit-slider label,.audit-slider div{display:flex;justify-content:space-between}
+.audit-slider div,.audit-slider output{font:500 13px var(--mono)}
+.audit-slider input{display:block;width:100%;accent-color:var(--berry-text);margin:0;height:34px;cursor:pointer}
+.audit-group{border-top:1px solid var(--rule);margin:15px 0;padding-top:12px}
+.audit-row{display:grid;grid-template-columns:4ch 1fr 7ch;align-items:center;gap:6px;margin-top:9px;font:500 14px var(--mono)}
+.audit-row span:last-child{text-align:right}
+.audit-row i{height:12px;background:#39284712}
+.audit-row b{display:block;height:100%;background:var(--green)}
+.audit-row:last-child b{background:var(--berry-text)}
+@media(prefers-reduced-motion:no-preference){.audit-row b{transition:width .18s ease}}

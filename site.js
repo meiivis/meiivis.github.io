@@ -111,6 +111,7 @@ if(!calm())d.querySelectorAll('.insert, .case .sheet, .tabline, .namecard').forE
   ['Work','RBC Capital Markets','Idle servers, MCP and Grafana','work-austin.html','python sqlmodel capacity analytics internship'],
   ['Research','Sanborn Maps','Brooklyn atlases from the Library of Congress','research-sanborn.html','urban modeling lab laefer tanya thomas python colab iiif'],
   ['Builds','Marine Research Atlas','Whale identification at the NYU × OpenAI Hackathon','projects.html#atlas','ai map'],
+  ['Builds','Toxicity audit','Compare false alarms and missed toxic comments','projects.html#toxicity','jigsaw fairness bias nlp bert xlnet gpt-2 thresholds responsible data science'],
   ['Builds','Habita','Roommate tasks, moods and shared bills','projects.html#habita','react express mongodb product owner scrum'],
   ['Research','AI4CE Lab','LUWA stone tools and GARF 3D assembly','research-luwa.html','computer vision pytorch resnet hpc point clouds'],
   ['Photos','A Familiar Face','Portraits of Sihan, my roommate','photography-sihan.html'],
